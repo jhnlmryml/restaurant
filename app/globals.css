@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme inline {
+  --breakpoint-mobile: 43.75rem;
+  --breakpoint-tablet: 56.25rem;
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-green: var(--green);
+  --color-terracotta: var(--terracotta);
+  --color-rust: var(--rust);
+  --color-gold: var(--gold);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-lora), Georgia, serif;
+}
+
+:root {
+  --cream: #f5efe2;
+  --paper: #fff9ee;
+  --ink: #231d18;
+  --green: #222c24;
+  --terracotta: #b74729;
+  --rust: #9d432b;
+  --gold: #e9b77b;
+  --muted: #655a4d;
+  --line: #d9cfbc;
+  --font-body: var(--font-inter), Arial, sans-serif;
+}
+
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.intro-book > .stf__wrapper {
+  position: relative;
+  height: 100%;
+}
+
+
+.intro-book, .intro-cover { background: var(--paper); }
+.intro-book > :not(.stf__wrapper),
+.intro-cover.stf__item:not(.--simple) .intro-scene { opacity: 0; }
+
+.intro-scene {
+  position: relative;
+  display: grid;
+  height: 100%;
+  overflow: hidden;
+  place-items: center;
+  visibility: hidden;
+  color: var(--green);
+}
+
+.intro-scene {
+  --logo-width: clamp(180px, 16vw, 220px);
+  --brand-size: clamp(90px, 8vw, 110px);
+  --subtext-size: clamp(16px, 1.35vw, 18px);
+  --leaf-min: 25vw;
+  --leaf-scale: 1.45vw;
+  --leaf-max: 40vw;
+}
+
+@media (max-width: 700px), (max-height: 500px) {
+  .intro-scene {
+    --logo-width: clamp(120px, 34vmin, 150px);
+    --brand-size: clamp(56px, 16vmin, 72px);
+    --subtext-size: clamp(13px, 3.6vmin, 15px);
+    --leaf-min: 45vw;
+    --leaf-scale: 2.45vw;
+    --leaf-max: 65vw;
+  }
+}
+
+.intro-sprig {
+  position: absolute;
+  width: clamp(var(--leaf-min), calc(var(--size) * var(--leaf-scale)), var(--leaf-max));
+  transform-origin: 1% 58%;
+  transform: translate(-1%, -58%) rotate(var(--angle));
+}
+/* Keep wide, short screens framed at the sides rather than across the title. */
+@media (min-aspect-ratio: 8/5) {
+  .intro-sprig[data-side="left"] { margin-left: -7vw; }
+  .intro-sprig[data-side="right"] { margin-left: 7vw; }
+}
+.intro-sprig img { width: 100%; height: auto; transform-origin: 1% 58%; }
+.intro-lockup { position: relative; display: grid; justify-items: center; gap: clamp(4px, 1.4vmin, 14px); }
+.intro-logo { width: var(--logo-width); height: auto; }
+.ink-bowl, .ink-leaf { stroke-dasharray: 1; }
+.intro-name {
+  font: 500 var(--brand-size)/1.12 Georgia, serif;
+  letter-spacing: -0.045em;
+}
+.intro-subtext {
+  font: 200 var(--subtext-size)/1.5 var(--font-geist-sans), sans-serif;
+}
+
+
+
