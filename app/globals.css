@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:is(.dark *));
+
 @theme inline {
   --breakpoint-mobile: 43.75rem;
   --breakpoint-tablet: 56.25rem;
@@ -14,6 +16,60 @@
   --color-line: var(--line);
   --font-sans: var(--font-body);
   --font-display: var(--font-lora), Georgia, serif;
+  --animate-marquee-left: marquee-left var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-right: marquee-right var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-left-rtl: marquee-left-rtl var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-right-rtl: marquee-right-rtl var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-up: marquee-up var(--marquee-duration) linear var(--marquee-loop-count);
+  --animate-marquee-down: marquee-down var(--marquee-duration) linear var(--marquee-loop-count);
+  @keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+    }
+  100% {
+    transform: translateX(calc(-100% - var(--marquee-gap)));
+    }
+  }
+  @keyframes marquee-right {
+  0% {
+    transform: translateX(calc(-100% - var(--marquee-gap)));
+    }
+  100% {
+    transform: translateX(0%);
+    }
+  }
+  @keyframes marquee-up {
+  0% {
+    transform: translateY(0%);
+    }
+  100% {
+    transform: translateY(calc(-100% - var(--marquee-gap)));
+    }
+  }
+  @keyframes marquee-down {
+  0% {
+    transform: translateY(calc(-100% - var(--marquee-gap)));
+    }
+  100% {
+    transform: translateY(0%);
+    }
+  }
+  @keyframes marquee-left-rtl {
+  0% {
+    transform: translateX(0%);
+    }
+  100% {
+    transform: translateX(calc(100% + var(--marquee-gap)));
+    }
+  }
+  @keyframes marquee-right-rtl {
+  0% {
+    transform: translateX(calc(100% + var(--marquee-gap)));
+    }
+  100% {
+    transform: translateX(0%);
+    }
+  }
 }
 
 :root {
@@ -29,7 +85,6 @@
   --font-body: var(--font-inter), Arial, sans-serif;
 }
 
-
 body {
   background: var(--cream);
   color: var(--ink);
@@ -41,9 +96,13 @@ body {
   height: 100%;
 }
 
-
 .intro-book, .intro-cover { background: var(--paper); }
-.intro-book > :not(.stf__wrapper),
+.intro-book > :not(.stf__wrapper) { opacity: 0; }
+.intro-underlay { position: absolute; overflow: hidden; }
+.intro-underlay-image { object-fit: cover; }
+.intro-cover.stf__item:not(.--simple) {
+  background-color: #F5EEDC;
+}
 .intro-cover.stf__item:not(.--simple) .intro-scene { opacity: 0; }
 
 .intro-scene {
@@ -98,6 +157,3 @@ body {
 .intro-subtext {
   font: 200 var(--subtext-size)/1.5 var(--font-geist-sans), sans-serif;
 }
-
-
-
