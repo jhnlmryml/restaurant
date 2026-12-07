@@ -1,0 +1,34 @@
+.masthead.home-header {
+  --mast-red: #bb3322; position: relative; inset: auto; display: flex; align-items: center; justify-content: space-between;
+  z-index: 3; height: 76px; padding: 0 clamp(18px,4vw,72px); color: #34291e; background:#f8eedb;
+  border-bottom: 1px solid #c6baa4; font-family: var(--font-body); gap: 20px;
+}
+.masthead .home-brand {display:flex;align-items:center;gap:8px;font: bold 41px/.98 Georgia,serif;letter-spacing:-.075em;color:#3a3021;text-shadow:none;text-decoration:none;}
+.masthead .home-brand img{width:43px;height:auto;}
+.home-brand-mask,.home-brand-word{display:inline-block;}
+.mast-links,.mast-actions{display:flex;align-items:center;gap:26px;pointer-events:auto;}
+.mast-links{position:absolute;left:50%;transform:translateX(-50%);}
+.masthead :is(.mast-links a,.mast-book){font-size:12px;line-height:1.1;font-weight:750;text-decoration:none;}
+.mast-links a{position:relative;padding:12px 1px;}
+.mast-links a{white-space:nowrap;}
+.mast-link-short{display:none;}
+.mast-links a[aria-current=page]::before{content:"";display:inline-block;width:6px;height:6px;border-radius:100%;background:var(--mast-red);margin:0 7px 2px 0;}
+.mast-links a:hover{color:var(--mast-red);}
+.mast-actions{gap:14px;}
+.mast-book{border:1px solid #34291e;border-radius:100px;padding:12px 18px;display:flex;align-items:center;gap:15px;transition:background .2s,color .2s;}
+.mast-book:hover{background:#34291e;color:#f8eedb;}
+.masthead .navigation-toggle{color:#34291e;margin:0;width:32px;height:40px;}
+.masthead .navigation-toggle svg{width:24px;filter:none;}
+.site-navigation:not([data-state=closed]) .masthead{background:transparent;border-color:transparent;}
+.site-navigation:not([data-state=closed]) .masthead :is(.mast-book,.mast-links){visibility:hidden;}
+@media(max-width:700px){
+ .masthead.home-header{height:62px;padding:0 18px;gap:10px;}
+ .masthead .home-brand{font-size:32px;gap:5px;}.masthead .home-brand img{width:32px;}
+ .mast-head .mast-actions{gap:8px;}
+ .mast-links{position:static;transform:none;gap:0;margin-left:auto;}
+ .mast-links a:not(:nth-child(2)){display:none;}
+ .mast-link-full{display:none;}.mast-link-short{display:inline;}
+ .masthead .mast-book{padding:10px 12px;gap:6px;font-size:11px;}
+ .site-navigation .mast-links{display:none;}
+}
+@media(prefers-reduced-motion:reduce){.masthead *{transition:none!important;}}

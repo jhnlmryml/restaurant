@@ -79,7 +79,17 @@ export function useHomepageController(
             host.querySelectorAll<HTMLElement>(".panel-controls [data-panel-link]"),
           );
 
-          let active = 0;
+          const panelIndexForId = (id: string) =>
+            id === "home"
+              ? 0
+              : panels.findIndex((panel) =>
+                  Array.from(panel.querySelectorAll<HTMLElement>("[id]")).some(
+                    (element) => element.id === id,
+                  ),
+                );
+          const requestedIndex = panelIndexForId(window.location.hash.slice(1));
+          let active = requestedIndex < 0 ? 0 : requestedIndex;
+          let ignoreGesturesUntil = performance.now() + (requestedIndex > 0 ? 650 : 0);
           let busy = false;
           let gestureUsed = false;
           let transitionTimeline: gsap.core.Timeline | undefined;
@@ -418,25 +428,31 @@ export function useHomepageController(
             }
           };
 
-          activate(0);
+          activate(active);
+          gsap.set(panels, { autoAlpha: 0, zIndex: 0, yPercent: 0 });
+          gsap.set(panels[active], { autoAlpha: 1, zIndex: 1 });
           host.dataset.controller = "ready";
 
           if (!reduced) {
             entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
-            revealSplit(
-              entrance,
-              brand,
-              brand.chars,
-              { yPercent: 110, autoAlpha: 0 },
-              {
-                yPercent: 0,
-                autoAlpha: 1,
-                duration: 0.66,
-                stagger: { each: 0.04, from: "end" },
-              },
-              0,
-            );
-            revealHero(entrance, 0.08);
+            if (active === 0) {
+              revealSplit(
+                entrance,
+                brand,
+                brand.chars,
+                { yPercent: 110, autoAlpha: 0 },
+                {
+                  yPercent: 0,
+                  autoAlpha: 1,
+                  duration: 0.66,
+                  stagger: { each: 0.04, from: "end" },
+                },
+                0,
+              );
+              revealHero(entrance, 0.08);
+            } else {
+              revealPanel(active, entrance, 1);
+            }
             entrance.fromTo(
               indicators,
               { y: 9, scale: 0.7, autoAlpha: 0 },
@@ -522,9 +538,23 @@ export function useHomepageController(
           };
 
           const gesture = (direction: number, observer: Observer) => {
-            if (gestureUsed || busy || host.dataset.navigationOpen === "true") return;
+            if (
+              performance.now() < ignoreGesturesUntil ||
+              gestureUsed ||
+              busy ||
+              host.dataset.navigationOpen === "true"
+            ) return;
             gestureUsed = true;
             navigate(active + direction, direction, observer.velocityY);
+          };
+
+          const syncHash = () => {
+            const index = panelIndexForId(window.location.hash.slice(1));
+            if (index < 0) return;
+            if (index === active) return;
+            ignoreGesturesUntil = performance.now() + 450;
+            if (busy) transitionTimeline?.progress(1);
+            navigate(index, index > active ? 1 : -1, 0, true);
           };
 
           const observer = Observer.create({
@@ -606,6 +636,12 @@ export function useHomepageController(
           host.addEventListener("keydown", key);
           host.addEventListener("click", click);
           host.addEventListener("saloob:navigate", menuNavigate);
+          window.addEventListener("hashchange", syncHash);
+          let hashSyncAttempts = 0;
+          const hashSyncTimer = window.setInterval(() => {
+            syncHash();
+            if (++hashSyncAttempts >= 15) window.clearInterval(hashSyncTimer);
+          }, 100);
           const cleanups: Array<() => void> = [];
           if (
             !reduced &&
@@ -670,6 +706,8 @@ export function useHomepageController(
             host.removeEventListener("keydown", key);
             host.removeEventListener("click", click);
             host.removeEventListener("saloob:navigate", menuNavigate);
+            window.removeEventListener("hashchange", syncHash);
+            window.clearInterval(hashSyncTimer);
             delete host.dataset.controller;
           };
         },

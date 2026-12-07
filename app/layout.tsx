@@ -1,29 +1,15 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+﻿import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geist = localFont({src: "../public/fonts/geist-latin.woff2", variable: "--font-geist-sans", weight: "100 900", display: "swap"});
 
 export const metadata: Metadata = {
-  title: "Saloob",
-  description: "Food that feels like home.",
+  title: {default: "SALOOB — Filipino Kitchen", template: "%s | SALOOB"},
+  description: "A Filipino table in Manila. Discover the dishes, order a feast, or book a seat at SALOOB.",
+  icons: {icon:"/saloob_icon.svg"},
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
-    </html>
-  );
+  return <html lang="en" className={geist.variable}><body>{children}</body></html>;
 }

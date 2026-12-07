@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
@@ -46,7 +46,7 @@ export default function Home() {
   useEffect(() => () => cleanup.current?.(), []);
 
   return (
-    <main className="relative h-dvh overflow-hidden select-none">
+    <div className="relative h-dvh overflow-hidden select-none">
       <Homepage
         ready={homepageReady}
         rootRef={homepageRoot}
@@ -109,29 +109,27 @@ export default function Home() {
             <div className="intro-underlay" aria-hidden="true">
               <Image
                 className="intro-underlay-image"
-                src="/images/background-hero.png"
+                src="/images/inasal-platter.webp"
                 alt=""
                 fill
                 loading="eager"
-                sizes={`${width}px`}
+                sizes="(max-width:700px) 92vw, 50vw"
                 onLoad={(event) => {
                   void event.currentTarget.decode().then(
                     () => {
                       peelBackgroundReady.current = true;
                       startIntro();
                     },
-                    (error: unknown) =>
-                      console.error("Could not decode the page-peel hero image.", error),
+                    () => { peelBackgroundReady.current = true; startIntro(); },
                   );
                 }}
-                onError={(event) =>
-                  console.error("Could not load the page-peel hero image.", event.currentTarget.src)
-                }
+                onError={() => { peelBackgroundReady.current = true; startIntro(); }}
               />
             </div>
           </HTMLFlipBook>
         </div>
       )}
-    </main>
+    </div>
   );
 }
+

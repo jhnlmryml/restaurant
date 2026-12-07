@@ -1,0 +1,374 @@
+.print-chapter {
+  --chapter-paper: #f8eedb;
+  --chapter-ink: #292319;
+  --chapter-red: #c93524;
+  --chapter-gold: #ffcd51;
+  --chapter-gutter: clamp(24px, 6vw, 110px);
+  --chapter-top: calc(var(--header-height, 75px) + clamp(18px, 3dvh, 36px));
+  --chapter-foot: calc(var(--ticker-height, 46px) + clamp(16px, 3dvh, 38px));
+  --chapter-display: var(--poster-font, Impact), "Arial Black", sans-serif;
+  color: var(--chapter-ink);
+  font-family: var(--font-body, Arial, sans-serif);
+}
+.print-chapter h2,
+.print-chapter .home-footer-brand {
+  margin: 0;
+  font-family: var(--chapter-display);
+  font-weight: 900;
+  line-height: .87;
+  letter-spacing: -.06em;
+}
+.print-chapter h2 i {
+  font: italic 700 1.02em/.9 Georgia, serif;
+  letter-spacing: -.085em;
+}
+.chapter-eyeline,
+.chapter-print-index,
+.chapter-footer h3,
+.chapter-footer .home-footer-bottom,
+.chapter-room-caption,
+.chapter-definition {
+  font: 700 11px/1.35 "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+}
+.print-chapter .premium-button { width: max-content; }
+.print-chapter a:focus-visible,
+.print-chapter button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.print-chapter .premium-button__surface {
+  background: var(--chapter-ink);
+  border-color: var(--chapter-ink);
+  color: var(--chapter-paper);
+}
+.print-chapter .premium-button:hover .premium-button__surface {
+  background: var(--chapter-red);
+  border-color: var(--chapter-red);
+}
+
+/* The kitchen counter: a changing stack of photographic proofs. */
+.chapter-menu {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.08fr);
+  align-items: center;
+  gap: clamp(20px, 3.5vw, 64px);
+  padding: var(--chapter-top) var(--chapter-gutter) var(--chapter-foot);
+  background: var(--chapter-gold);
+  overflow: hidden;
+}
+.chapter-menu .home-menu-heading { position: relative; z-index: 2; }
+.chapter-menu .home-label,
+.chapter-story .home-story-kicker,
+.chapter-dining .home-dining-copy > p {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: clamp(16px, 3dvh, 32px);
+}
+.chapter-eyeline::before {
+  content: "";
+  width: 26px;
+  border-top: 2px solid currentColor;
+}
+.chapter-menu h2 { color: var(--chapter-red); font-size: clamp(66px, min(9.2vw, 16dvh), 164px); }
+.chapter-menu-lead p,
+.chapter-story .home-story-copy > p,
+.chapter-dining .home-dining-actions > p {
+  font-size: clamp(15px, 1.2vw, 20px);
+  line-height: 1.48;
+  max-width: 32ch;
+  margin: clamp(16px, 2.6dvh, 30px) 0;
+}
+.chapter-dish-stack {
+  position: relative;
+  width: min(100%, 75dvh, 780px);
+  justify-self: center;
+  padding: 0 10px 54px;
+}
+.chapter-dish-print {
+  position: relative;
+  margin: 0;
+  padding: clamp(8px, 1vw, 16px);
+  transform: rotate(3deg);
+  background: var(--chapter-paper);
+  box-shadow: 0 11px 20px #382a131c;
+}
+.chapter-dish-print::before {
+  content: "";
+  position: absolute;
+  inset: -8px -3px 5px 8px;
+  z-index: -1;
+  background: var(--chapter-ink);
+  transform: rotate(-8deg);
+}
+.chapter-dish-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--chapter-paper);
+}
+.chapter-dish-window {
+  position: relative;
+  aspect-ratio: 1.28;
+  overflow: hidden;
+  background: var(--chapter-paper);
+}
+.chapter-dish-photo { position: absolute; inset: 0; }
+.chapter-dish-photo img { object-fit: cover; }
+.chapter-dish-print .home-menu-overlay {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  padding: clamp(9px, 1.2vw, 18px) 3px 3px;
+}
+.chapter-dish-print figcaption p {
+  font: 700 clamp(23px, 2.7vw, 48px)/1 Georgia, serif;
+  letter-spacing: -.055em;
+  margin: 0 0 4px;
+}
+.chapter-dish-print figcaption small { font: italic 16px Georgia, serif; }
+.chapter-dish-pager {
+  position: absolute;
+  bottom: -5px;
+  right: 0;
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+.chapter-dish-pager button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--chapter-ink);
+  border-radius: 50%;
+  background: var(--chapter-gold);
+  color: var(--chapter-ink);
+  cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.chapter-dish-pager button:hover { background: var(--chapter-ink); color: var(--chapter-paper); }
+.chapter-dish-pager svg { width: 20px; }
+
+/* A family snapshot tucked beneath a leaf from the kitchen dictionary. */
+.chapter-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  height: 100%;
+  padding: var(--chapter-top) var(--chapter-gutter) var(--chapter-foot);
+  overflow: hidden;
+  background-color: #c84735;
+  background-image: repeating-linear-gradient(0deg, transparent 0 37px, #f8eedb1c 37px 38px),
+                    repeating-linear-gradient(90deg, transparent 0 37px, #f8eedb1c 37px 38px);
+}
+.chapter-story-print {
+  position: relative;
+  margin: 0 -6% 0 0;
+  padding: 10px 10px 0;
+  background: var(--chapter-paper);
+  color: var(--chapter-ink);
+  transform: rotate(-6deg);
+  box-shadow: 0 10px 20px #40221630;
+}
+.chapter-story .home-story-photo { position: relative; height: clamp(180px, 46dvh, 550px); overflow: hidden; }
+.chapter-story .home-story-photo img { object-fit: cover; }
+.chapter-story-print figcaption {
+  line-height: 1;
+  padding: 11px 5px 13px;
+  font: italic 700 clamp(16px, 1.8vw, 30px)/1 Georgia, serif;
+}
+.chapter-story-print figcaption span { font-size: .8em; font-weight: 400; }
+.chapter-story .home-story-copy {
+  position: relative;
+  z-index: 1;
+  padding: clamp(28px, 4.4vw, 84px);
+  background: var(--chapter-paper);
+  outline: 1px dashed var(--chapter-red);
+  outline-offset: -10px;
+  box-shadow: 6px 8px 0 #862b21;
+}
+.chapter-story .home-story-kicker { color: var(--chapter-red); }
+.chapter-story h2 { font-size: clamp(66px, min(7.9vw, 16dvh), 145px); color: var(--chapter-red); }
+.chapter-definition { margin-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--chapter-red); }
+.chapter-definition i { margin-left: .5em; text-transform: none; letter-spacing: 0; font-family: Georgia, serif; font-size: 1.28em; }
+.chapter-story .home-story-copy > p { max-width: 42ch; }
+.chapter-story .home-story-mark {
+  display: block;
+  margin-top: clamp(14px, 3dvh, 32px);
+  text-align: right;
+  font: italic 700 clamp(22px, 2.4vw, 40px)/1 Georgia, serif;
+  letter-spacing: -.07em;
+  color: var(--chapter-red);
+}
+
+/* The open doorway: a full-height dining-room image with a scalloped poster. */
+.chapter-dining { height: 100%; position: relative; isolation: isolate; background: #253f33; color: var(--chapter-paper); }
+.chapter-dining .home-dining-photo { position: absolute; inset: 0 0 0 37%; z-index: -1; overflow: hidden; }
+.chapter-dining .home-dining-photo img { object-fit: cover; }
+.chapter-dining-poster {
+  box-sizing: border-box;
+  background: #244738;
+  position: relative;
+  width: 46%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--chapter-top) 3vw var(--chapter-foot) var(--chapter-gutter);
+}
+.chapter-dining-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0 -13px 0 auto;
+  width: 14px;
+  background: radial-gradient(circle at 0 14px,#244738 13px,transparent 14px) repeat-y;
+  background-size: 14px 28px;
+}
+.chapter-dining h2 { font-size: clamp(76px, min(11vw, 18dvh), 190px); }
+.chapter-dining h2 i { color: var(--chapter-gold); }
+.chapter-dining .home-dining-actions { margin-top: clamp(12px, 3dvh, 34px); }
+.chapter-dining .home-dining-actions h3 { font: 700 clamp(21px,2.25vw,39px)/1.05 Georgia, serif; letter-spacing: -.05em; }
+.chapter-dining .home-dining-actions p { margin: 12px 0 clamp(16px, 2.7dvh, 30px); }
+.chapter-dining .premium-button__surface,
+.chapter-footer .premium-button__surface {
+  color: var(--chapter-ink);
+  border-color: var(--chapter-gold);
+  background: var(--chapter-gold);
+}
+.chapter-dining .premium-button:hover .premium-button__surface,
+.chapter-footer .premium-button:hover .premium-button__surface { background: var(--chapter-paper); border-color: var(--chapter-paper); }
+.chapter-room-caption {
+  position: absolute;
+  right: var(--chapter-gutter);
+  bottom: var(--chapter-foot);
+  padding: 10px 14px;
+  background: var(--chapter-paper);
+  color: var(--chapter-ink);
+  transform: rotate(-3deg);
+}
+.chapter-room-caption span { opacity: .8; margin-left: 1em; }
+
+.chapter-footer {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: calc(var(--chapter-top) + var(--ticker-height, 46px)) var(--chapter-gutter) clamp(16px, 3dvh, 40px);
+  background: var(--chapter-ink);
+  color: var(--chapter-paper);
+}
+.chapter-footer .footer-bounce {
+  position: absolute;
+  width: 100%;
+  height: 110px;
+  top: -109px;
+  left: 0;
+  pointer-events: none;
+}
+.chapter-footer .footer-bounce-path { fill: var(--chapter-ink); }
+.chapter-footer-info {
+  display: grid;
+  grid-template-columns: 1.32fr .8fr 1fr;
+  gap: 28px;
+  margin: auto 0;
+  align-items: start;
+}
+.chapter-footer .home-footer-intro img { display: block; width: 72px; height: auto; filter: brightness(0) invert(88%) sepia(51%) saturate(924%) hue-rotate(332deg); }
+.chapter-footer .home-footer-intro p { margin: 10px 0 16px; font: italic 700 clamp(24px, 3.1vw, 50px)/1 Georgia, serif; letter-spacing: -.06em; }
+.chapter-footer h3 { margin: 0 0 18px; color: var(--chapter-gold); }
+.chapter-footer .home-footer-links a { display: flex; width: max-content; align-items: center; gap: 6px; margin-bottom: 9px; }
+.chapter-footer .home-footer-links svg { width: 13px; height: 13px; }
+.chapter-footer .home-footer-visit p { margin-bottom: 10px; }
+.chapter-footer .home-footer-visit > a { overflow-wrap: anywhere; }
+.chapter-footer a:hover { color: var(--chapter-gold); }
+.chapter-footer .home-footer-brand {
+  display: block;
+  width: fit-content;
+  color: var(--chapter-gold);
+  font-size: min(22vw, 32dvh);
+  line-height: 1;
+  letter-spacing: -.07em;
+}
+.chapter-footer .home-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #f8eedb65;
+}
+.chapter-footer .home-footer-bottom small { font-size: inherit; }
+.chapter-footer .home-footer-bottom a { display: inline-flex; align-items: center; gap: 4px; }
+
+@media (max-width: 700px) and (min-height: 501px) {
+  .print-chapter { --chapter-gutter: clamp(18px, 5.8vw, 34px); --chapter-top: calc(var(--header-height, 75px) + 14px); }
+  .chapter-menu {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0,1fr);
+    align-content: center;
+    gap: clamp(14px, 3dvh, 28px);
+  }
+  .chapter-menu .home-menu-heading { display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; column-gap: 12px; }
+  .chapter-menu .home-label { grid-column: 1/-1; margin-bottom: 10px; }
+  .chapter-menu h2 { font-size: clamp(42px, 10.8vw, 74px); }
+  .chapter-menu-lead p { margin: 0 0 9px; font-size: 12px; line-height: 1.3; }
+  .chapter-menu .premium-button__surface { min-width: 0; padding: 0 10px; gap: 8px; height: 40px; }
+  .chapter-menu .premium-button__label { font-size: 10px; }
+  .chapter-dish-stack { width: min(85%, 48dvh, 460px); padding: 0 0 46px; }
+  .chapter-dish-window { aspect-ratio: 1.12; }
+  .chapter-dish-print figcaption small { font-size: 12px; }
+  .chapter-dish-pager { right: -8px; bottom: -9px; }
+  .chapter-story { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; }
+  .chapter-story-print { margin: 0 10% -16px 0; min-height: 0; }
+  .chapter-story .home-story-photo { height: 100%; }
+  .chapter-story-print figcaption { display: none; }
+  .chapter-story .home-story-copy { margin-left: 6%; padding: clamp(20px, 3.3dvh, 34px); }
+  .chapter-story h2 { font-size: clamp(55px, 13vw, 83px); }
+  .chapter-story .home-story-kicker { margin-bottom: 10px; }
+  .chapter-definition { margin-top: 10px; padding-bottom: 9px; }
+  .chapter-story .home-story-copy > p { font-size: 14px; line-height: 1.4; margin: 12px 0; }
+  .chapter-story .home-story-mark { font-size: 20px; margin-top: 9px; }
+  .chapter-dining .home-dining-photo { inset: 0 0 42%; }
+  .chapter-dining-poster { position: absolute; inset: auto 0 0; width: 100%; height: auto; padding: 20px var(--chapter-gutter) var(--chapter-foot); flex-direction: row; gap: 16px; align-items: center; justify-content: space-between; }
+  .chapter-dining-poster::after { inset: -13px 0 auto; width: 100%; height: 14px; background: radial-gradient(circle at 14px 14px,#244738 13px,transparent 14px) repeat-x; background-size: 28px 14px; }
+  .chapter-dining .home-dining-copy { flex: 1; }
+  .chapter-dining .home-dining-copy > p { margin-bottom: 12px; }
+  .chapter-dining h2 { font-size: clamp(60px, 16vw, 100px); }
+  .chapter-dining .home-dining-actions { width: 48%; margin: 0; }
+  .chapter-dining .home-dining-actions h3 { font-size: 24px; }
+  .chapter-dining .home-dining-actions p { margin: 10px 0; font-size: 13px; }
+  .chapter-dining .premium-button__surface { min-width: 0; padding: 0 10px; gap: 8px; }
+  .chapter-room-caption { left: var(--chapter-gutter); right: auto; top: var(--chapter-top); bottom: auto; }
+  .chapter-room-caption span { display: none; }
+  .chapter-footer-info { grid-template-columns: 1fr 1fr; gap: clamp(14px, 3dvh, 26px) 16px; font-size: 14px; }
+  .chapter-footer .home-footer-intro { grid-column: 1/-1; }
+  .chapter-footer .home-footer-intro img { width: 56px; }
+  .chapter-footer .home-footer-intro p { font-size: 33px; margin: 9px 0 14px; }
+  .chapter-footer h3 { margin-bottom: 8px; }
+  .chapter-footer .home-footer-brand { font-size: 21vw; }
+  .chapter-footer .home-footer-bottom { font-size: 9px; }
+}
+@media (max-height: 550px) {
+  .print-chapter { --chapter-top: calc(var(--header-height, 75px) + 5px); --chapter-foot: calc(var(--ticker-height, 46px) + 8px); }
+  .chapter-menu { gap: 10px; }
+  .chapter-menu h2, .chapter-story h2, .chapter-dining h2 { font-size: min(10vw, 15dvh); }
+  .chapter-menu .home-label, .chapter-story .home-story-kicker, .chapter-dining .home-dining-copy > p { margin-bottom: 8px; }
+  .chapter-menu-lead p, .chapter-story .home-story-copy > p, .chapter-dining .home-dining-actions p { font-size: 12px; margin: 8px 0; }
+  .chapter-dish-stack { width: min(76%, 70dvh); padding-bottom: 24px; }
+  .chapter-dish-window { aspect-ratio: 2; }
+  .chapter-dish-pager { bottom: -12px; }
+  .chapter-story .home-story-copy { padding: 16px 20px; }
+  .chapter-definition { margin-top: 4px; padding-bottom: 4px; }
+  .chapter-story .home-story-mark { margin-top: 4px; font-size: 17px; }
+  .chapter-dining .home-dining-actions { margin-top: 6px; }
+  .chapter-footer .home-footer-intro img { width: 40px; }
+  .chapter-footer .home-footer-intro p { font-size: 20px; margin: 4px 0 8px; }
+  .chapter-footer-info { font-size: 12px; gap: 20px; }
+  .chapter-footer h3 { margin-bottom: 6px; }
+  .chapter-footer .home-footer-links a { margin-bottom: 4px; }
+  .chapter-footer .home-footer-brand { font-size: min(20vw, 20dvh); }
+}

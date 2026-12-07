@@ -157,3 +157,12 @@ body {
 .intro-subtext {
   font: 200 var(--subtext-size)/1.5 var(--font-geist-sans), sans-serif;
 }
+:root {
+  --font-body: var(--font-geist-sans), Arial, sans-serif;
+  --poster-font: "Arial Black", var(--font-geist-sans), Arial, sans-serif;
+  --print-paper: #f8eedb;
+  --print-red: #bd3222;
+}
+a:focus-visible, button:focus-visible {outline: 2px solid currentColor; outline-offset: 4px;}
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation-duration: .001s; } }

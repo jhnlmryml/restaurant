@@ -1,17 +1,18 @@
-"use client";
+﻿"use client";
 
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { type RefObject, useRef } from "react";
 import { useNavigationController } from "./useNavigationController";
 import "./site-header.css";
+import SiteMasthead from "./SiteMasthead";
 import { PremiumButton } from "./ui/premiumbutton";
 
 const routes = [
   { href: "#home", label: "Home" },
-  { href: "#menu", label: "Menu" },
+  { href: "/menu", label: "Menu & orders" },
   { href: "#story", label: "Our story" },
-  { href: "#dining", label: "Private dining" },
+  { href: "/reservations", label: "Reservations" },
   { href: "#visit", label: "Visit" },
 ];
 
@@ -27,10 +28,7 @@ export default function SiteHeader({
 
   return (
     <div className="site-navigation" ref={navigationRef} data-state="closed">
-      <header className="home-header">
-        <a className="home-brand" href="#home" aria-label="SALOOB home">
-          <span className="home-brand-mask"><span className="home-brand-word">saloob.</span></span>
-        </a>
+      <SiteMasthead current="home">
         <button
           className="navigation-toggle"
           type="button"
@@ -46,7 +44,7 @@ export default function SiteHeader({
             <line data-bar="bottom" x1="3" y1="13" x2="17" y2="13" />
           </svg>
         </button>
-      </header>
+      </SiteMasthead>
 
       <div className="navigation-overlay" id="saloob-navigation" aria-hidden="true" inert>
         <div className="navigation-backdrop" aria-hidden="true" />
@@ -75,7 +73,7 @@ export default function SiteHeader({
             <div className="navigation-gather-copy">
               <p className="navigation-kicker">RESERVE / GATHER / STAY</p>
               <h2>There’s a seat for you.</h2>
-              <PremiumButton href="#dining" variant="solid">Book a Table</PremiumButton>
+              <PremiumButton href="/reservations" variant="solid">Book a Table</PremiumButton>
               
             </div>
             <div className="navigation-photo">
@@ -101,3 +99,4 @@ export default function SiteHeader({
     </div>
   );
 }
+
