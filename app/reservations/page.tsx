@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import SiteMasthead from "@/components/SiteMasthead";
 import { ReservationDesk } from "./ReservationDesk";
 import "./reservations.css";
 
 export const metadata: Metadata = {
   title: "Reserve a table",
-  description: "Make room for a Filipino feast. Request a table at SALOOB in Manila.",
+  description: "Make room for a Filipino feast. Request a table at SALOOB in Pampanga.",
 };
 
 function RiceParcels() {
@@ -24,7 +23,6 @@ function RiceParcels() {
 export default function ReservationsPage() {
   return (
     <div className="reservation-page">
-      <SiteMasthead current="reservations" />
       <main className="reservation-spread">
         <section className="reservation-invite" aria-labelledby="invitation-title">
           <p className="reservation-eyebrow"><span aria-hidden="true">✳</span> SALOOB / TABLE RESERVATIONS</p>
@@ -37,12 +35,12 @@ export default function ReservationsPage() {
             <div className="reservation-photo-frame">
               <Image src="/images/dining-room.jpeg" fill sizes="(max-width: 720px) 82vw, 38vw" alt="Sunlight spilling onto SALOOB’s timber tables beneath woven pendant lamps." preload />
             </div>
-            <figcaption><span>Sa loob, Manila</span><span aria-hidden="true">♡</span></figcaption>
+            <figcaption><span>Sa loob, Pampanga</span><span aria-hidden="true">♡</span></figcaption>
           </figure>
         </section>
         <ReservationDesk />
       </main>
-      <footer className="reservation-colophon"><span>SALOOB · MANILA, PHILIPPINES</span><span>LUTONG MAY PUSO <i aria-hidden="true">✳</i></span></footer>
+      <footer className="reservation-colophon"><span>SALOOB · Pampanga, PHILIPPINES</span><span>LUTONG MAY PUSO <i aria-hidden="true">✳</i></span></footer>
     </div>
   );
 }

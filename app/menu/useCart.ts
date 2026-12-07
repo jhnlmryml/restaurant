@@ -43,20 +43,14 @@ export function useCart() {
 
   function adjust(id: string, change: number) {
     const current = decode(snapshot());
-    const next = Math.min(maxQuantity, Math.max(0, (current[id] ?? 0) + change));
+    const previous = current[id] ?? 0;
+    const next = Math.min(maxQuantity, Math.max(0, previous + change));
+    if (next === previous) return false;
     if (next) current[id] = next;
     else delete current[id];
     store(current);
+    return true;
   }
 
-  function complete(ordered: Record<string, number>) {
-    const current = decode(snapshot());
-    Object.entries(ordered).forEach(([id, qty]) => {
-      if ((current[id] ?? 0) <= qty) delete current[id];
-      else current[id] -= qty;
-    });
-    store(current);
-  }
-
-  return { cart, rows, count, total, adjust, complete };
+  return { cart, rows, count, total, adjust };
 }

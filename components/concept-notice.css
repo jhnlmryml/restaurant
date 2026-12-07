@@ -1,0 +1,162 @@
+.concept-notice-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.concept-notice-dialog::backdrop {
+  background: transparent;
+}
+
+.concept-notice-shade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: clamp(18px, 4vw, 48px);
+  background: rgba(34, 44, 36, 0.58);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+}
+
+.concept-notice-panel {
+  position: relative;
+  width: min(680px, 100%);
+  padding: clamp(30px, 5.2vw, 64px);
+  border: 1px solid rgba(35, 29, 24, 0.08);
+  border-radius: clamp(22px, 3vw, 34px);
+  background: var(--paper);
+  box-shadow: 0 24px 80px rgba(13, 23, 16, 0.22);
+}
+
+.concept-notice-close {
+  position: absolute;
+  top: clamp(16px, 2.4vw, 28px);
+  right: clamp(16px, 2.4vw, 28px);
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--green);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.concept-notice-close:hover {
+  transform: rotate(90deg);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.concept-notice-kicker {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font: 700 11px/1.2 "Courier New", monospace;
+  letter-spacing: 0.2em;
+}
+
+.concept-notice-panel h2 {
+  max-width: 10ch;
+  margin: 0;
+  color: var(--green);
+  font: 900 clamp(42px, 8vw, 76px)/0.9 var(--poster-font, Georgia, serif);
+  letter-spacing: -0.07em;
+}
+
+.concept-notice-panel > p:not(.concept-notice-kicker) {
+  max-width: 58ch;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font: 400 clamp(15px, 1.7vw, 17px)/1.6 var(--font-body, Arial, sans-serif);
+}
+
+.concept-notice-credit {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 20px;
+  border: 1px solid rgba(35, 29, 24, 0.08);
+  border-radius: 20px;
+  background: rgba(34, 44, 36, 0.045);
+  text-align: center;
+}
+
+.concept-notice-credit span {
+  color: var(--muted);
+  font: 700 9px/1.2 "Courier New", monospace;
+  letter-spacing: 0.26em;
+}
+
+.concept-notice-credit strong {
+  color: var(--green);
+  font: 800 clamp(22px, 4vw, 30px)/1 var(--poster-font, Georgia, serif);
+  letter-spacing: -0.045em;
+}
+
+.concept-notice-acknowledge {
+  width: 100%;
+  min-height: 60px;
+  margin-top: 30px;
+  padding: 16px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--terracotta);
+  color: var(--paper);
+  font: 800 12px/1.2 "Courier New", monospace;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.concept-notice-acknowledge:hover {
+  transform: translateY(-2px);
+  background: var(--rust);
+}
+
+.concept-notice-dialog :is(button):focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 520px) {
+  .concept-notice-shade {
+    padding: 12px;
+  }
+
+  .concept-notice-panel {
+    padding: 56px 22px 24px;
+  }
+
+  .concept-notice-close {
+    width: 40px;
+    height: 40px;
+  }
+
+  .concept-notice-panel > p:not(.concept-notice-kicker) {
+    margin-top: 20px;
+  }
+
+  .concept-notice-credit {
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept-notice-dialog * {
+    transition: none !important;
+  }
+}

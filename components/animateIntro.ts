@@ -1,33 +1,30 @@
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
-interface PageFlip {
-  getCurrentPageIndex(): number;
-  turnToPage(index: number): void;
-  flipNext(corner: "bottom"): void;
-}
 
 gsap.registerPlugin(SplitText);
 
-export function animateIntro(scene: HTMLElement, book: PageFlip) {
+export function animateIntro(
+  scene: HTMLElement,
+  onIntroComplete: () => void,
+) {
   const media = gsap.matchMedia();
   let disposed = false;
 
   async function start() {
     const leaves = Array.from(scene.querySelectorAll<HTMLImageElement>(".intro-sprig img"));
-    // Request the actual typeface before splitting, even on a cold refresh.
     const subtext = scene.querySelector(".intro-subtext")!;
     await Promise.allSettled([
       document.fonts.load(getComputedStyle(subtext).font),
       document.fonts.ready,
       ...leaves.map((leaf) => leaf.decode()),
     ]);
-    if (disposed || book.getCurrentPageIndex() !== 0) return;
+    if (disposed) return;
 
     media.add({ reduce: "(prefers-reduced-motion: reduce)", normal: "(prefers-reduced-motion: no-preference)" }, (context) => {
-      if (book.getCurrentPageIndex() !== 0) return;
       const master = gsap.timeline();
       if (context.conditions?.reduce) {
-        master.set(scene, { visibility: "visible" }).call(() => book.turnToPage(1), [], 2.4);
+        master.set(scene, { visibility: "visible" })
+          .call(onIntroComplete, [], 2.4);
         return;
       }
 
@@ -80,7 +77,7 @@ export function animateIntro(scene: HTMLElement, book: PageFlip) {
         .from(brand.chars, { yPercent: 110, duration: 0.65, stagger: 0.055, ease: "power3.out" }, 0.8)
         .from(line.words, { yPercent: 70, opacity: 0, duration: 0.65, stagger: 0.055 }, 1.25)
         .addLabel("entranceComplete")
-        .call(() => book.flipNext("bottom"), [], "entranceComplete+=0.5");
+        .call(onIntroComplete, [], "entranceComplete+=0.5");
       return () => { sway.kill(); brand.revert(); line.revert(); };
     }, scene);
   }

@@ -1,44 +1,58 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import gsap from "gsap";
+import { ArrowUpRight } from "lucide-react";
 import { PremiumButton } from "./ui/premiumbutton";
 import "./chapters.css";
 
-const favorites = [
-  { image: "chicken-inasal", name: "Chicken inasal", note: "Charcoal & calamansi" },
-  { image: "smoked-adobo", name: "Smoked adobo", note: "Garlic & slow smoke" },
-  { image: "kare-kare", name: "Kare-kare", note: "Toasted peanut & bagoong" },
-];
-
-function Chapter({ name, label, children }: { name: string; label: string; children: ReactNode }) {
+function Chapter({ name, label, children, sectionRef }: {
+  name: string;
+  label: string;
+  children: ReactNode;
+  sectionRef?: RefObject<HTMLElement | null>;
+}) {
   return (
-    <section className={`home-panel home-panel--${name} print-chapter`} aria-label={label} tabIndex={-1}>
+    <section ref={sectionRef} className={`home-panel home-panel--${name} print-chapter`} aria-label={label} tabIndex={-1}>
       {children}
     </section>
   );
 }
 
 function Favorites() {
-  const [index, setIndex] = useState(0);
-  const picture = useRef<HTMLDivElement>(null);
-  const favorite = favorites[index];
-  const changeDish = (direction: number) =>
-    setIndex((current) => (current + direction + favorites.length) % favorites.length);
+  const section = useRef<HTMLElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
 
-  useLayoutEffect(() => {
-    if (!picture.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const reveal = gsap.fromTo(picture.current, { clipPath: "inset(0 0 16% 0)", scale: 1.045 }, {
-      clipPath: "inset(0 0 0% 0)", scale: 1, duration: 0.52, ease: "power3.out", clearProps: "clipPath,transform",
-    });
-    return () => { reveal.revert(); };
-  }, [index]);
+  useEffect(() => {
+    const panel = section.current;
+    const media = video.current;
+    if (!panel || !media) return;
+
+    const updatePlayback = (isActive: boolean) => {
+      if (!isActive) {
+        media.pause();
+        return;
+      }
+      void media.play().catch((error: unknown) => {
+        if (error instanceof DOMException && error.name === "NotAllowedError") return;
+        console.error("Could not play the House Favorites video.", error);
+      });
+    };
+    const onPanelActivity = (event: Event) => {
+      updatePlayback((event as CustomEvent<boolean>).detail);
+    };
+
+    panel.addEventListener("panelactivity", onPanelActivity);
+    updatePlayback(panel.dataset.active !== "false");
+    return () => {
+      panel.removeEventListener("panelactivity", onPanelActivity);
+      media.pause();
+    };
+  }, []);
 
   return (
-    <Chapter name="menu" label="Signature dishes">
+    <Chapter name="menu" label="House favorites" sectionRef={section}>
       <div id="menu" className="home-menu chapter-menu">
         <div className="home-menu-heading">
           <span className="home-label chapter-eyeline">From the kitchen</span>
@@ -48,23 +62,25 @@ function Favorites() {
             <PremiumButton href="/menu">Menu &amp; ordering</PremiumButton>
           </div>
         </div>
-        <div className="chapter-dish-stack">
-          <figure className="chapter-dish-print">
-            <div className="chapter-dish-window">
-              <div className="chapter-dish-photo" ref={picture}>
-                <Image src={`/images/${favorite.image}.jpeg`} fill sizes="(max-width: 700px) 80vw, 43vw" alt={favorite.name} />
-              </div>
-            </div>
-            <figcaption className="home-menu-overlay" aria-live="polite" aria-atomic="true">
-              <div><p>{favorite.name}</p><small>{favorite.note}</small></div>
-              <span className="chapter-print-index" aria-hidden="true">0{index + 1}/03</span>
-            </figcaption>
-          </figure>
-          <div className="chapter-dish-pager">
-            <button type="button" onClick={() => changeDish(-1)} aria-label="Previous signature dish"><ArrowLeft /></button>
-            <button type="button" onClick={() => changeDish(1)} aria-label="Next signature dish"><ArrowRight /></button>
+        <figure className="chapter-video-frame">
+          <div className="chapter-video-mat">
+            <video
+              ref={video}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              aria-label="A film from the SALOOB kitchen"
+            >
+              <source src="/videos/video.mp4" type="video/mp4" />
+            </video>
           </div>
-        </div>
+          <figcaption className="chapter-video-caption">
+            <span>From our kitchen</span>
+            <span>Filipino kitchen · 01</span>
+          </figcaption>
+        </figure>
       </div>
     </Chapter>
   );
@@ -75,16 +91,60 @@ function Story() {
     <Chapter name="story" label="Our story">
       <div id="story" className="home-story chapter-story">
         <figure className="chapter-story-print">
-          <div className="home-story-photo"><Image src="/images/hero-feast.jpeg" alt="A spread of Filipino dishes ready to share" fill sizes="(max-width: 700px) 90vw, 52vw" /></div>
-          <figcaption>Kain tayo! <span>— Let’s eat together.</span></figcaption>
+          <div className="home-story-photo">
+            <Image
+              src="/images/salosalo.png"
+              alt="A spread of Filipino dishes ready to share"
+              fill
+              sizes="(max-width: 700px) 90vw, 52vw"
+            />
+          </div>
+
+          <figcaption>
+            Kain tayo! <span>— Let’s eat together.</span>
+          </figcaption>
         </figure>
+
         <div className="home-story-copy">
-          <div className="home-story-kicker chapter-eyeline">The name on the door</div>
-          <h2>Sa loob.</h2>
-          <div className="chapter-definition">/ sah loh-ob / <i>Tagalog · “inside”</i></div>
-          <p>In a Filipino home, the welcome starts before you sit down. There’s rice on the stove, vinegar on the table, and always a little more to share. That feeling is where SALOOB begins.</p>
-          <PremiumButton href="#dining">Come inside</PremiumButton>
-          <span className="home-story-mark" aria-hidden="true">Made with puso.</span>
+          <div className="home-story-kicker chapter-eyeline">
+            The story behind our name
+          </div>
+
+          <h2>Saloob.</h2>
+
+          <div className="chapter-definition">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <div className="flex flex-col gap-1">
+                <strong className="text-xl font-bold normal-case md:text-2xl">
+                  Salo-salo
+                </strong>
+                <i>The joy of gathering.</i>
+              </div>
+
+              <span className="text-xl opacity-50">+</span>
+
+              <div className="flex flex-col gap-1">
+                <strong className="text-xl font-bold normal-case md:text-2xl">
+                  Loob
+                </strong>
+                <i>The warmth within.</i>
+              </div>
+            </div>
+          </div>
+
+          <p>
+            Two Filipino words, one shared feeling. SALOOB brings
+            the warmth of home to every table — where good food
+            becomes a reason to gather, and everyone belongs.
+          </p>
+
+          <PremiumButton href="#dining">
+            Take a seat
+          </PremiumButton>
+
+          <span className="home-story-mark" aria-hidden="true">
+            Mula sa puso.
+          </span>
         </div>
       </div>
     </Chapter>
@@ -106,10 +166,10 @@ function Dining() {
           <div className="home-dining-actions">
             <h3>Come in. Pull up a chair.</h3>
             <p>For a quiet lunch or a whole table of cousins, we’ll make room.</p>
-            <PremiumButton href="/reservations">Reserve a table</PremiumButton>
+            <PremiumButton variant="solid" href="/reservations">Reserve a table</PremiumButton>
           </div>
         </div>
-        <div className="chapter-room-caption">The dining room <span>Manila, Philippines</span></div>
+        <div className="chapter-room-caption">The dining room <span>Pampanga, Philippines</span></div>
       </div>
     </Chapter>
   );
@@ -136,7 +196,7 @@ function Visit() {
           </nav>
           <div className="home-footer-visit">
             <h3>Visit us</h3>
-            <p>Manila, Philippines<br />Tue–Sun · 11 AM–10 PM</p>
+            <p>Pampanga, Philippines<br />Tue–Sun · 11 AM–10 PM</p>
             <a href="mailto:hello@saloob.example">hello@saloob.example</a>
           </div>
         </div>

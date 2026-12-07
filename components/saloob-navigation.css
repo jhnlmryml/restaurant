@@ -1,0 +1,75 @@
+.saloob-bubble-menu .logo-bubble,
+.saloob-bubble-menu .toggle-bubble {
+  box-shadow: none;
+}
+
+.saloob-bubble-menu .logo-bubble {
+  background: var(--cream) !important;
+  overflow: visible;
+}
+
+.saloob-bubble-menu .logo-content {
+  width: auto !important;
+  overflow: visible;
+}
+
+.saloob-bubble-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--green);
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.saloob-bubble-brand .saloob-bubble-mark {
+  display: block;
+  width: 30px;
+  height: auto;
+  max-height: 30px;
+  overflow: visible;
+}
+
+.saloob-bubble-brand > .saloob-wordmark {
+  display: inline-block;
+  font: 600 25px/1 Georgia, serif;
+  letter-spacing: -0.075em;
+  white-space: nowrap;
+}
+
+.saloob-wordmark-char {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  backface-visibility: hidden;
+}
+
+.saloob-bubble-menu-items .pill-link {
+  box-shadow: none;
+}
+
+.saloob-bubble-menu-items--falling {
+  z-index: 10002 !important;
+}
+
+.saloob-bubble-menu-items .pill-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+@media (max-width: 899px) {
+  .saloob-bubble-menu-items {
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .saloob-bubble-brand .saloob-bubble-mark {
+    width: 25px;
+    max-height: 25px;
+  }
+
+  .saloob-bubble-brand > .saloob-wordmark {
+    font-size: 22px;
+  }
+}

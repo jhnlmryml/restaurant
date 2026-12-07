@@ -52,6 +52,13 @@ export const dishes: Dish[] = [
 
 export const peso = (amount: number) => `₱${amount.toLocaleString("en-PH")}`;
 export const dishImage = (dish: Dish) => `/images/${dish.id}.jpeg`;
+const dishCardImages: Record<string, string> = {
+  "chicken-inasal": "/images/favorites/inasal.png",
+  "smoked-adobo": "/images/favorites/adobo.png",
+  "kare-kare": "/images/favorites/kare-kare.png",
+  "sizzling-sisig": "/images/favorites/sisig.png",
+};
+export const dishCardImage = (dish: Dish) => dishCardImages[dish.id] ?? dishImage(dish);
 export type Cart = Record<string, number>;
 export const maxQuantity = 99;
 

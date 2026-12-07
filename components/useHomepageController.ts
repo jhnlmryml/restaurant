@@ -273,10 +273,18 @@ export function useHomepageController(
                   0.3,
                 )
                 .fromTo(
-                  host.querySelector(".home-menu-overlay p"),
-                  { x: sign * 26, autoAlpha: 0 },
-                  { x: 0, autoAlpha: 1, duration: 0.6 },
-                  0.42,
+                  host.querySelector(".chapter-video-frame"),
+                  { x: sign * 28, y: 18, rotation: 2, scale: 0.96, autoAlpha: 0 },
+                  {
+                    x: 0,
+                    y: 0,
+                    rotation: 0,
+                    scale: 1,
+                    autoAlpha: 1,
+                    duration: 0.85,
+                    ease: "power3.out",
+                  },
+                  0.26,
                 );
               revealButton(
                 timeline,

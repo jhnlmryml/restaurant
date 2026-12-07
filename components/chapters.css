@@ -45,7 +45,7 @@
   border-color: var(--chapter-red);
 }
 
-/* The kitchen counter: a changing stack of photographic proofs. */
+/* House favorites: a film frame from the kitchen. */
 .chapter-menu {
   height: 100%;
   display: grid;
@@ -79,78 +79,48 @@
   max-width: 32ch;
   margin: clamp(16px, 2.6dvh, 30px) 0;
 }
-.chapter-dish-stack {
+.chapter-video-frame {
   position: relative;
-  width: min(100%, 75dvh, 780px);
+  width: min(100%, 100dvh, 900px);
   justify-self: center;
-  padding: 0 10px 54px;
-}
-.chapter-dish-print {
-  position: relative;
   margin: 0;
-  padding: clamp(8px, 1vw, 16px);
-  transform: rotate(3deg);
-  background: var(--chapter-paper);
-  box-shadow: 0 11px 20px #382a131c;
-}
-.chapter-dish-print::before {
-  content: "";
-  position: absolute;
-  inset: -8px -3px 5px 8px;
-  z-index: -1;
+  padding: clamp(10px, 1.25vw, 18px);
   background: var(--chapter-ink);
-  transform: rotate(-8deg);
+  border: 1px solid #f8eedb70;
+  box-shadow: 0 24px 60px #382a132e;
 }
-.chapter-dish-print::after {
+.chapter-video-frame::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 7px -8px -8px 7px;
   z-index: -1;
-  background: var(--chapter-paper);
+  border: 1px solid #29231950;
+  pointer-events: none;
 }
-.chapter-dish-window {
+.chapter-video-mat {
   position: relative;
-  aspect-ratio: 1.28;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: var(--chapter-paper);
+  background: #17140f;
 }
-.chapter-dish-photo { position: absolute; inset: 0; }
-.chapter-dish-photo img { object-fit: cover; }
-.chapter-dish-print .home-menu-overlay {
+.chapter-video-mat video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.chapter-video-caption {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 10px;
-  padding: clamp(9px, 1.2vw, 18px) 3px 3px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px 1px;
+  color: var(--chapter-paper);
+  font: 700 9px/1.2 "Courier New", monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-.chapter-dish-print figcaption p {
-  font: 700 clamp(23px, 2.7vw, 48px)/1 Georgia, serif;
-  letter-spacing: -.055em;
-  margin: 0 0 4px;
-}
-.chapter-dish-print figcaption small { font: italic 16px Georgia, serif; }
-.chapter-dish-pager {
-  position: absolute;
-  bottom: -5px;
-  right: 0;
-  display: flex;
-  gap: 8px;
-  z-index: 2;
-}
-.chapter-dish-pager button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1.5px solid var(--chapter-ink);
-  border-radius: 50%;
-  background: var(--chapter-gold);
-  color: var(--chapter-ink);
-  cursor: pointer;
-  transition: background .18s, color .18s;
-}
-.chapter-dish-pager button:hover { background: var(--chapter-ink); color: var(--chapter-paper); }
-.chapter-dish-pager svg { width: 20px; }
+.chapter-video-caption span:last-child { color: var(--chapter-gold); }
 
 /* A family snapshot tucked beneath a leaf from the kitchen dictionary. */
 .chapter-story {
@@ -314,14 +284,12 @@
   }
   .chapter-menu .home-menu-heading { display: grid; grid-template-columns: 1.02fr 1fr; align-items: center; column-gap: 12px; }
   .chapter-menu .home-label { grid-column: 1/-1; margin-bottom: 10px; }
-  .chapter-menu h2 { font-size: clamp(42px, 10.8vw, 74px); }
+  .chapter-menu h2 { font-size: clamp(34px, 9.4vw, 68px); }
   .chapter-menu-lead p { margin: 0 0 9px; font-size: 12px; line-height: 1.3; }
   .chapter-menu .premium-button__surface { min-width: 0; padding: 0 10px; gap: 8px; height: 40px; }
   .chapter-menu .premium-button__label { font-size: 10px; }
-  .chapter-dish-stack { width: min(85%, 48dvh, 460px); padding: 0 0 46px; }
-  .chapter-dish-window { aspect-ratio: 1.12; }
-  .chapter-dish-print figcaption small { font-size: 12px; }
-  .chapter-dish-pager { right: -8px; bottom: -9px; }
+  .chapter-video-frame { width: min(100%, 68dvh, 680px); }
+  .chapter-video-caption { font-size: 8px; }
   .chapter-story { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; align-items: stretch; }
   .chapter-story-print { margin: 0 10% -16px 0; min-height: 0; }
   .chapter-story .home-story-photo { height: 100%; }
@@ -358,9 +326,7 @@
   .chapter-menu h2, .chapter-story h2, .chapter-dining h2 { font-size: min(10vw, 15dvh); }
   .chapter-menu .home-label, .chapter-story .home-story-kicker, .chapter-dining .home-dining-copy > p { margin-bottom: 8px; }
   .chapter-menu-lead p, .chapter-story .home-story-copy > p, .chapter-dining .home-dining-actions p { font-size: 12px; margin: 8px 0; }
-  .chapter-dish-stack { width: min(76%, 70dvh); padding-bottom: 24px; }
-  .chapter-dish-window { aspect-ratio: 2; }
-  .chapter-dish-pager { bottom: -12px; }
+  .chapter-video-frame { width: min(100%, 74dvh, 680px); }
   .chapter-story .home-story-copy { padding: 16px 20px; }
   .chapter-definition { margin-top: 4px; padding-bottom: 4px; }
   .chapter-story .home-story-mark { margin-top: 4px; font-size: 17px; }

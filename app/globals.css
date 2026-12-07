@@ -91,22 +91,44 @@ body {
   font-family: var(--font-body);
 }
 
-.intro-book > .stf__wrapper {
-  position: relative;
-  height: 100%;
+.intro-overlay {
+  background-color: #F2E9D8;
+  background-image:
+    url("/images/intro-paper.svg"),
+    radial-gradient(ellipse at 50% 46%, #FBF7ED 0%, #F8F1E5 58%, #F2E9D8 100%);
+  background-repeat: repeat, no-repeat;
+  background-position: 0 0, center;
+  background-size: 640px 640px, 100% 100%;
+}
+.intro-overlay--fallback {
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  animation: intro-paper-fallback 1.1s cubic-bezier(0.35, 0, 0.2, 1) forwards;
+  will-change: clip-path, transform;
 }
 
-.intro-book, .intro-cover { background: var(--paper); }
-.intro-book > :not(.stf__wrapper) { opacity: 0; }
-.intro-underlay { position: absolute; overflow: hidden; }
-.intro-underlay-image { object-fit: cover; }
-.intro-cover.stf__item:not(.--simple) {
-  background-color: #F5EEDC;
+@keyframes intro-paper-fallback {
+  0% {
+    clip-path: polygon(0 0, 33% 0, 66% 0, 100% 0, 100% 33%, 100% 66%, 100% 100%, 66% 100%, 33% 100%, 0 100%, 0 66%, 0 33%, 0 0, 33% 0);
+    transform: translate3d(0, 0, 0) rotate(0);
+  }
+  40% {
+    clip-path: polygon(50% 7%, 67% 19%, 83% 36%, 75% 49%, 87% 64%, 68% 80%, 52% 88%, 37% 78%, 18% 84%, 11% 63%, 26% 49%, 12% 35%, 31% 21%, 42% 8%);
+    transform: translate3d(0, 0, 0) rotate(10deg);
+  }
+  75% {
+    clip-path: polygon(50% 37%, 60% 40%, 63% 48%, 59% 55%, 64% 63%, 56% 70%, 49% 67%, 43% 63%, 37% 67%, 35% 58%, 40% 51%, 35% 44%, 43% 39%, 48% 36%);
+    transform: translate3d(0, 0, 0) rotate(22deg);
+  }
+  100% {
+    clip-path: polygon(50% 37%, 60% 40%, 63% 48%, 59% 55%, 64% 63%, 56% 70%, 49% 67%, 43% 63%, 37% 67%, 35% 58%, 40% 51%, 35% 44%, 43% 39%, 48% 36%);
+    transform: translate3d(0, 120vh, 0) rotate(34deg);
+  }
 }
-.intro-cover.stf__item:not(.--simple) .intro-scene { opacity: 0; }
 
 .intro-scene {
   position: relative;
+  z-index: 1;
   display: grid;
   height: 100%;
   overflow: hidden;
@@ -157,6 +179,21 @@ body {
 .intro-subtext {
   font: 200 var(--subtext-size)/1.5 var(--font-geist-sans), sans-serif;
 }
+
+.global-page-transition {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.global-page-transition svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 :root {
   --font-body: var(--font-geist-sans), Arial, sans-serif;
   --poster-font: "Arial Black", var(--font-geist-sans), Arial, sans-serif;
@@ -164,5 +201,3 @@ body {
   --print-red: #bd3222;
 }
 a:focus-visible, button:focus-visible {outline: 2px solid currentColor; outline-offset: 4px;}
-@view-transition { navigation: auto; }
-@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation-duration: .001s; } }
