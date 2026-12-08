@@ -92,6 +92,8 @@ export function useHomepageController(
           let ignoreGesturesUntil = performance.now() + (requestedIndex > 0 ? 650 : 0);
           let busy = false;
           let gestureUsed = false;
+          let heroTitleAnimating = false;
+          let heroTitleTimeline: gsap.core.Timeline | undefined;
           let transitionTimeline: gsap.core.Timeline | undefined;
           let entrance: gsap.core.Timeline | undefined;
 
@@ -156,34 +158,118 @@ export function useHomepageController(
               .set(surface, { clearProps: "clipPath" }, at + duration)
               .fromTo(
                 copy,
-                { x: 10, autoAlpha: 0 },
-                { x: 0, autoAlpha: 1, duration: 0.38, ease: "power2.out" },
+                { x: 10 },
+                { x: 0, duration: 0.38, ease: "power2.out" },
                 at + 0.2,
               )
               .fromTo(
                 arrow,
-                { x: 7, autoAlpha: 0 },
-                { x: 0, autoAlpha: 1, duration: 0.35, ease: "power2.out" },
+                { x: 7 },
+                { x: 0, duration: 0.35, ease: "power2.out" },
                 at + 0.27,
               );
           };
 
           const revealHero = (timeline: gsap.core.Timeline, at: number) => {
-            revealSplit(
-              timeline,
-              heroHeading,
-              heroHeading.chars,
-              { x: 18, yPercent: 110, autoAlpha: 0 },
-              {
-                x: 0,
-                yPercent: 0,
-                autoAlpha: 1,
-                duration: 0.9,
-                stagger: { each: 0.035, from: "end" },
-                ease: "power3.out",
+            heroTitleTimeline?.kill();
+            const titleTimeline = gsap.timeline({
+              paused: true,
+              onComplete: () => {
+                heroTitleAnimating = false;
+                heroTitleTimeline = undefined;
               },
-              at,
+            });
+            heroTitleTimeline = titleTimeline;
+            heroTitleAnimating = true;
+            const rotations = [-7, 5, -4, 6, -5, 4];
+            const fallDuration = 0.18;
+            const bounceDuration = 0.13;
+            let startAt = 0;
+            titleTimeline.set(
+              heroHeading.masks,
+              { overflow: "visible", clipPath: "inset(-1.5em -0.4em)" },
+              0,
             );
+            heroHeading.chars.forEach((char, index) => {
+              const rotation = rotations[index] ?? 0;
+              titleTimeline
+                .fromTo(
+                  char,
+                  {
+                    yPercent: -155,
+                    rotation,
+                    scaleX: 0.92,
+                    scaleY: 1.12,
+                    autoAlpha: 0,
+                    transformOrigin: "50% 100%",
+                  },
+                  {
+                    yPercent: 7,
+                    rotation: rotation * 0.2,
+                    scaleX: 1.14,
+                    scaleY: 0.76,
+                    autoAlpha: 1,
+                    duration: fallDuration,
+                    ease: "power4.in",
+                  },
+                  startAt,
+                )
+                .to(
+                  char,
+                  {
+                    yPercent: -28,
+                    rotation: rotation * -0.35,
+                    scaleX: 0.94,
+                    scaleY: 1.13,
+                    duration: bounceDuration,
+                    ease: "power2.out",
+                  },
+                  startAt + fallDuration,
+                )
+                .to(
+                  char,
+                  {
+                    yPercent: 5,
+                    rotation: rotation * 0.1,
+                    scaleX: 1.06,
+                    scaleY: 0.92,
+                    duration: 0.09,
+                    ease: "power2.in",
+                  },
+                  startAt + fallDuration + bounceDuration,
+                )
+                .to(
+                  char,
+                  {
+                    yPercent: -4,
+                    scaleX: 0.99,
+                    scaleY: 1.02,
+                    duration: 0.07,
+                    ease: "power2.out",
+                  },
+                  startAt + fallDuration + bounceDuration + 0.09,
+                )
+                .to(
+                  char,
+                  {
+                    yPercent: 0,
+                    rotation: 0,
+                    scaleX: 1,
+                    scaleY: 1,
+                    duration: 0.18,
+                    ease: "elastic.out(1, 0.4)",
+                  },
+                  startAt + fallDuration + bounceDuration + 0.16,
+                );
+              startAt += fallDuration + bounceDuration;
+            });
+            const titleDuration = titleTimeline.duration();
+            titleTimeline.set(
+              heroHeading.masks,
+              { clipPath: "none" },
+              titleDuration,
+            );
+            timeline.call(() => titleTimeline.play(0), [], at);
             revealSplit(
               timeline,
               heroSupport,
@@ -478,6 +564,7 @@ export function useHomepageController(
 
           const finishEntrance = () => {
             if (entrance?.isActive()) entrance.progress(1);
+            if (heroTitleTimeline) heroTitleTimeline.progress(1);
             entrance?.kill();
             entrance = undefined;
           };
@@ -655,6 +742,52 @@ export function useHomepageController(
             !reduced &&
             matchMedia("(hover:hover) and (pointer:fine)").matches
           ) {
+            heroHeading.chars.forEach((char) => {
+              let hoverTween: gsap.core.Timeline | undefined;
+              const onPointerEnter = () => {
+                if (heroTitleAnimating || host.dataset.active !== "0") return;
+                hoverTween?.kill();
+                gsap.killTweensOf(char, "y,rotation,scaleX,scaleY");
+                const rotation = gsap.utils.random(-6, 6);
+                hoverTween = gsap.timeline({ defaults: { overwrite: "auto" } })
+                  .to(char, {
+                    y: -9,
+                    rotation,
+                    scaleX: 0.95,
+                    scaleY: 1.08,
+                    duration: 0.14,
+                    ease: "power2.out",
+                  })
+                  .to(char, {
+                    y: 1,
+                    rotation: rotation * -0.35,
+                    scaleX: 1.07,
+                    scaleY: 0.92,
+                    duration: 0.12,
+                    ease: "power2.in",
+                  })
+                  .to(char, {
+                    y: 0,
+                    rotation: 0,
+                    scaleX: 1,
+                    scaleY: 1,
+                    duration: 0.48,
+                    ease: "elastic.out(1, 0.4)",
+                  });
+              };
+              char.addEventListener("pointerenter", onPointerEnter);
+              cleanups.push(() => {
+                char.removeEventListener("pointerenter", onPointerEnter);
+                hoverTween?.kill();
+                gsap.killTweensOf(char, "y,rotation,scaleX,scaleY");
+                gsap.set(char, { clearProps: "transform,transformOrigin" });
+              });
+            });
+          }
+          if (
+            !reduced &&
+            matchMedia("(hover:hover) and (pointer:fine)").matches
+          ) {
             host.querySelectorAll<HTMLElement>(".premium-button").forEach((zone) => {
               const target = zone.querySelector<HTMLElement>(".premium-button__surface");
               if (!target) return;
@@ -709,8 +842,9 @@ export function useHomepageController(
             observer.kill();
             transitionTimeline?.kill();
             entrance?.kill();
-            splitTexts.forEach((item) => item.revert());
+            heroTitleTimeline?.kill();
             cleanups.forEach((cleanup) => cleanup());
+            splitTexts.forEach((item) => item.revert());
             host.removeEventListener("keydown", key);
             host.removeEventListener("click", click);
             host.removeEventListener("saloob:navigate", menuNavigate);

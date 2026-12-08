@@ -60,6 +60,7 @@
   background: var(--green);
   color: var(--paper);
 }
+.concept-notice-close:active { transform: rotate(90deg) scale(.94); }
 
 .concept-notice-kicker {
   margin: 0 0 16px;
@@ -126,10 +127,12 @@
   transform: translateY(-2px);
   background: var(--rust);
 }
+.concept-notice-acknowledge:active { transform: translateY(0) scale(.985); }
 
 .concept-notice-dialog :is(button):focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--green);
   outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--paper);
 }
 
 @media (max-width: 520px) {

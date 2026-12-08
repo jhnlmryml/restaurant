@@ -91,6 +91,18 @@ body {
   font-family: var(--font-body);
 }
 
+html,
+body,
+* {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+}
+
 .intro-overlay {
   background-color: #F2E9D8;
   background-image:

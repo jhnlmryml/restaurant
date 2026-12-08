@@ -114,6 +114,7 @@
   font-weight:750; font-size:14px; cursor:pointer; transition:background .2s,border-radius .25s,transform .25s;
 }
 .reservation-submit:hover { background: #95261b; border-radius: 1px 15px 1px 15px; }
+.reservation-submit:active { transform: translateY(1px) scale(.99); }
 .reservation-submit svg { transition: transform .25s; }
 .reservation-submit:hover svg { transform: translateX(4px); }
 .reservation-error { font: 600 12px/1.35 var(--font-body, Arial, sans-serif); color:#a42a1c; }
@@ -129,7 +130,7 @@
 }
 @media (min-width: 721px) and (max-width: 1030px) {
   .reservation-spread { padding-inline: 3vw; gap:4vw; grid-template-columns:minmax(0,.83fr) minmax(0,1fr); }
-  .reservation-title-lockup h1 { font-size:9.4vw; }
+  .reservation-title-lockup h1 { font-size:clamp(48px, 7vw, 72px); }
   .reservation-puso { top:-21%; }
   .reservation-visit, .reservation-pair { gap:7px; }
   .reservation-ticket { padding:20px 16px; }
@@ -162,6 +163,8 @@
 @media (max-width: 380px) {
   .reservation-spread { padding-inline:14px; }
   .reservation-ticket { padding-inline:13px; }
+  .reservation-title-lockup h1 { font-size:clamp(34px, 10.6vw, 40px); }
+  .ticket-title h2 { font-size:clamp(27px, 8.7vw, 33px); }
   .reservation-visit { grid-template-columns:1fr 1fr; }
   .reservation-visit label:first-child { grid-column:1/-1; }
   .reservation-pair { grid-template-columns:1fr; }

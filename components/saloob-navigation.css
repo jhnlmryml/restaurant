@@ -13,6 +13,12 @@
   overflow: visible;
 }
 
+.saloob-bubble-menu .toggle-bubble:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px var(--cream);
+}
+
 .saloob-bubble-brand {
   display: inline-flex;
   align-items: center;
@@ -53,8 +59,9 @@
 }
 
 .saloob-bubble-menu-items .pill-link:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 4px;
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--green);
 }
 
 @media (max-width: 899px) {

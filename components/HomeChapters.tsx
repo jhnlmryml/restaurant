@@ -59,7 +59,7 @@ function Favorites() {
           <h2>House<br /><i>favorites.</i></h2>
           <div className="chapter-menu-lead">
             <p>Charcoal smoke, sharp citrus, slow braises. These are the plates we pass around first.</p>
-            <PremiumButton href="/menu">Menu &amp; ordering</PremiumButton>
+            <PremiumButton context="yellow" href="/menu">Menu &amp; ordering</PremiumButton>
           </div>
         </div>
         <figure className="chapter-video-frame">
@@ -138,7 +138,7 @@ function Story() {
             becomes a reason to gather, and everyone belongs.
           </p>
 
-          <PremiumButton href="#dining">
+          <PremiumButton context="cream" href="#dining">
             Take a seat
           </PremiumButton>
 
@@ -166,7 +166,7 @@ function Dining() {
           <div className="home-dining-actions">
             <h3>Come in. Pull up a chair.</h3>
             <p>For a quiet lunch or a whole table of cousins, we’ll make room.</p>
-            <PremiumButton variant="solid" href="/reservations">Reserve a table</PremiumButton>
+            <PremiumButton context="green" variant="solid" href="/reservations">Reserve a table</PremiumButton>
           </div>
         </div>
         <div className="chapter-room-caption">The dining room <span>Pampanga, Philippines</span></div>
@@ -184,9 +184,8 @@ function Visit() {
         </svg>
         <div className="chapter-footer-info">
           <div className="home-footer-intro">
-            <Image src="/saloob_icon.svg" width={90} height={58} alt="" />
             <p>See you at the table.</p>
-            <PremiumButton href="/reservations">Book your table</PremiumButton>
+            <PremiumButton context="dark" href="/reservations">Book your table</PremiumButton>
           </div>
           <nav className="home-footer-links" aria-label="Explore SALOOB">
             <h3>Explore</h3>

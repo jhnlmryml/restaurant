@@ -51,7 +51,7 @@ export default function Homepage({ ready, rootRef, onHeroBackgroundReady }: {
           <div className="hero-bottom">
             <div className="hero-manifesto"><h2>Good food.<br /><em>Deeper roots.</em></h2></div>
             <a href="#menu" className="scroll-table"><ArrowDown size={14} /> Scroll to explore</a>
-            <div className="hero-order"><p className="home-hero-note">Filipino flavors, made to share.</p><PremiumButton href="/menu">Explore the menu</PremiumButton></div>
+            <div className="hero-order"><p className="home-hero-note">Filipino flavors, made to share.</p><PremiumButton context="red" href="/menu">Explore the menu</PremiumButton></div>
           </div>
         </div>
       </section>
