@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CalendarDays, ChevronDown, Clock3, UsersRound } from "lucide-react";
 import gsap from "gsap";
-import { initialBooking, isClosed, manilaNow, timeLabel, times, validateBooking, type Booking, type BookingErrors } from "./booking";
+import { initialBooking, isClosed, restaurantNow, timeLabel, times, validateBooking, type Booking, type BookingErrors } from "./booking";
 import { useConceptNotice } from "@/components/ConceptNoticeDialog";
 
 export function ReservationDesk() {
@@ -15,7 +15,7 @@ export function ReservationDesk() {
   const showConceptNotice = useConceptNotice();
 
   useEffect(() => {
-    const updateClock = () => setNow(manilaNow());
+    const updateClock = () => setNow(restaurantNow());
     const initial = window.setTimeout(updateClock, 0);
     const clock = window.setInterval(updateClock, 60000);
     return () => { clearTimeout(initial); clearInterval(clock); };

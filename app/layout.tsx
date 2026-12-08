@@ -9,7 +9,7 @@ const geist = localFont({ src: "../public/fonts/geist-latin.woff2", variable: "-
 
 export const metadata: Metadata = {
   title: { default: "SALOOB — Filipino Kitchen", template: "%s | SALOOB" },
-  description: "A Filipino table in Manila. Discover the dishes and explore the dining room at SALOOB.",
+  description: "A Filipino table in Pampanga, Philippines. Discover the dishes and explore the dining room at SALOOB.",
   icons: { icon: "/saloob_icon.svg" },
 };
 

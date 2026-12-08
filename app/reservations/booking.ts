@@ -14,8 +14,8 @@ export function timeLabel(time: string) {
   return `${Number(hour) % 12 || 12}:${minute} ${Number(hour) < 12 ? "am" : "pm"}`;
 }
 
-// Philippine Standard Time is UTC+8 throughout the year.
-export function manilaNow(now = new Date()) {
+// Pampanga uses Philippine Standard Time (Asia/Manila), UTC+8 year-round.
+export function restaurantNow(now = new Date()) {
   const stamp = new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString();
   return { date: stamp.slice(0, 10), time: stamp.slice(11, 16) };
 }
@@ -26,7 +26,7 @@ export function isClosed(date: string) {
 
 export function validateBooking(booking: Booking): BookingErrors {
   const errors: BookingErrors = {};
-  const now = manilaNow();
+  const now = restaurantNow();
   const day = new Date(booking.date + "T12:00:00Z");
   if (!/^\d{4}-\d{2}-\d{2}$/.test(booking.date) || !Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== booking.date || booking.date < now.date) {
     errors.date = "Choose today or a future date.";
