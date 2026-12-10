@@ -35,7 +35,11 @@ function Favorites() {
         return;
       }
       void media.play().catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === "NotAllowedError") return;
+        // Navigation or effect cleanup can pause a pending play request.
+        if (
+          error instanceof DOMException &&
+          (error.name === "AbortError" || error.name === "NotAllowedError")
+        ) return;
         console.error("Could not play the House Favorites video.", error);
       });
     };
@@ -44,7 +48,7 @@ function Favorites() {
     };
 
     panel.addEventListener("panelactivity", onPanelActivity);
-    updatePlayback(panel.dataset.active !== "false");
+    updatePlayback(panel.dataset.active === "true");
     return () => {
       panel.removeEventListener("panelactivity", onPanelActivity);
       media.pause();
@@ -66,7 +70,6 @@ function Favorites() {
           <div className="chapter-video-mat">
             <video
               ref={video}
-              autoPlay
               loop
               muted
               playsInline

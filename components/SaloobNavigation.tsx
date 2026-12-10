@@ -6,53 +6,10 @@ import { useCallback, useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { useGlobalPageTransition } from "./pageTransitionContext";
-import BubbleMenu from "./BubbleMenu";
+import TimelineMenu from "./TimelineMenu";
 import "./saloob-navigation.css";
 
 gsap.registerPlugin(SplitText);
-
-const items = [
-  {
-    label: "Home",
-    href: "/#home",
-    rotation: -8,
-    brush: "/button/brush_olive.svg",
-    textColor: "var(--cream)",
-    hoverStyles: { brush: "/button/brush_cream.svg", textColor: "var(--green)" },
-  },
-  {
-    label: "Menu & orders",
-    href: "/menu",
-    rotation: 8,
-    brush: "/button/brush_rust.svg",
-    textColor: "var(--cream)",
-    hoverStyles: { brush: "/button/brush_cream.svg", textColor: "var(--green)" },
-  },
-  {
-    label: "Our story",
-    href: "/#story",
-    rotation: 8,
-    brush: "/button/brush_ochre.svg",
-    textColor: "var(--green)",
-    hoverStyles: { brush: "/button/brush_olive.svg", textColor: "var(--cream)" },
-  },
-  {
-    label: "Reservations",
-    href: "/reservations",
-    rotation: 8,
-    brush: "/button/brush_terracotta.svg",
-    textColor: "var(--cream)",
-    hoverStyles: { brush: "/button/brush_sage.svg", textColor: "var(--green)" },
-  },
-  {
-    label: "Visit",
-    href: "/#visit",
-    rotation: -8,
-    brush: "/button/brush_sage.svg",
-    textColor: "var(--green)",
-    hoverStyles: { brush: "/button/brush_rust.svg", textColor: "var(--cream)" },
-  },
-];
 
 export default function SaloobNavigation() {
   const { introComplete } = useGlobalPageTransition();
@@ -61,6 +18,7 @@ export default function SaloobNavigation() {
   const brandRef = useRef<HTMLAnchorElement>(null);
 
   const onMenuClick = useCallback((open: boolean) => {
+    if (open) pendingSection.current = null;
     const home = document.getElementById("site-shell");
     if (!home) return;
     if (open) {
@@ -81,7 +39,7 @@ export default function SaloobNavigation() {
   useEffect(() => {
     if (!introComplete) return;
     const brand = brandRef.current;
-    const mark = brand?.querySelector<SVGSVGElement>(".saloob-bubble-mark");
+    const mark = brand?.querySelector<SVGSVGElement>(".saloob-brand-mark");
     const wordmark = brand?.querySelector<HTMLElement>(".saloob-wordmark");
     if (!brand || !mark || !wordmark) return;
 
@@ -147,7 +105,7 @@ export default function SaloobNavigation() {
       const target = event.target;
       if (!(target instanceof Element)) return;
       const link = target.closest<HTMLAnchorElement>(
-        "#saloob-bubble-menu a[href], #saloob-bubble-navigation a[href]",
+        "#saloob-navigation a[href]",
       );
       if (!link) return;
       const url = new URL(link.href, window.location.href);
@@ -164,11 +122,11 @@ export default function SaloobNavigation() {
   if (!introComplete) return null;
 
   return (
-    <BubbleMenu
+    <TimelineMenu
       logo={
-        <Link ref={brandRef} className="saloob-bubble-brand" href="/#home" aria-label="SALOOB home">
+        <Link ref={brandRef} className="saloob-brand" href="/#home" aria-label="SALOOB home">
           <svg
-            className="saloob-bubble-mark"
+            className="saloob-brand-mark"
             width="2011"
             height="1286"
             viewBox="0 0 2011 1286"
@@ -193,19 +151,9 @@ export default function SaloobNavigation() {
           <span className="saloob-wordmark" aria-hidden="true">saloob.</span>
         </Link>
       }
-      items={items}
       closeOnChange={pathname}
       onMenuClick={onMenuClick}
       onCloseComplete={onCloseComplete}
-      className="saloob-bubble-menu"
-      style={{
-        top: "clamp(16px, 2.5vw, 24px)",
-        paddingInline: "clamp(18px, 4vw, 48px)",
-      }}
-      menuAriaLabel="Open SALOOB navigation"
-      menuBg="var(--green)"
-      menuContentColor="var(--cream)"
-      useFixedPosition={true}
     />
   );
 }

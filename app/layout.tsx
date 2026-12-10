@@ -19,16 +19,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SplashCursor
         rainbow={false}
         colors={["aaaaaa"]}
-        size={0.32}
+        size={0.2}
         force={1.66}
-        swirl={8}
+        swirl={7}
         trail={0.6}
         clickSplash
         colorSpeed={3}
-        intensity={1}
+        intensity={0.8}
         momentum={2}
         shading={1}
-        glow={0.12}
+        glow={0.012}
         quality="high"
         intro
         contained={false}

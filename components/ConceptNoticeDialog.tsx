@@ -189,10 +189,10 @@ export function ConceptNoticeProvider({ children }: { children: ReactNode }) {
                 animation, and interactive development. No actual orders, payments, reservations,
                 or messages are processed through this website.
               </p>
-              <div className="concept-notice-credit" data-notice-reveal>
+              {/* <div className="concept-notice-credit" data-notice-reveal>
                 <span>DESIGNED &amp; DEVELOPED BY</span>
                 <strong>JHNLMRYML</strong>
-              </div>
+              </div> */}
               <button
                 type="button"
                 className="concept-notice-acknowledge"

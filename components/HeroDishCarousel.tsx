@@ -104,7 +104,7 @@ export default function HeroDishCarousel({
 
     const scheduleNext = () => {
       if (!motionEnabled || !isActive || isHovered || transition || timer) return;
-      timer = gsap.delayedCall(3, () => {
+      timer = gsap.delayedCall(6, () => {
         timer = undefined;
         advance();
       });
