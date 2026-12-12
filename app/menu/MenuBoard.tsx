@@ -2,21 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Minus, Plus, ShoppingCart, Utensils, X } from "lucide-react";
 import { gsap } from "gsap";
-import { animate } from "motion/react";
-import { categories, dishes, dishCardImage, dishImage, maxQuantity, peso, type Category, type Dish } from "./dishes";
-import AddToBasketFlight, { type BasketFlight, type BasketImpactVelocity } from "./AddToBasketFlight";
+import { categories, dishes, dishCardImage, dishPreviewImage, maxQuantity, peso, type Category, type Dish } from "./dishes";
+import type { BasketFlight, BasketImpactVelocity } from "./AddToBasketFlight";
 import CircularMenuCarousel from "./CircularMenuCarousel";
 import { useCart } from "./useCart";
-import { useConceptNotice, useConceptNoticeOpen } from "@/components/ConceptNoticeDialog";
-import { useGlobalPageTransition } from "@/components/pageTransitionContext";
+import { useConceptNotice, useConceptNoticeOpen } from "@/components/notice/ConceptNoticeDialog";
+import { useGlobalPageTransition } from "@/components/transition/pageTransitionContext";
 
 const categoryLabels: Record<Category, string> = {
-  "All dishes": "All dishes", Pampagana: "Starters", Ulam: "Mains", Panghimagas: "Sweets",
+  "All dishes": "All dishes", Ulam: "Mains", Gulay: "Vegetables", Pansit: "Noodles",
+  Kanin: "Rice", Panghimagas: "Sweets", Inumin: "Drinks",
 };
 const special = dishes[0];
+const AddToBasketFlight = dynamic(() => import("./AddToBasketFlight"), { ssr: false });
 
 function Quantity({ title, value, change }: {
   title: string; value: number; change: (delta: number) => void;
@@ -26,9 +28,10 @@ function Quantity({ title, value, change }: {
       type="button"
       aria-label={value === 1 ? `Remove ${title} from cart` : `Decrease ${title} quantity`}
       onClick={() => change(-1)}
+      className="ui-round-control"
     ><Minus size={14} /></button>
     <output aria-label={`${title} quantity`}>{value}</output>
-    <button type="button" aria-label={`Increase ${title} quantity`} disabled={value >= maxQuantity} onClick={() => change(1)}><Plus size={14} /></button>
+    <button type="button" className="ui-round-control" aria-label={`Increase ${title} quantity`} disabled={value >= maxQuantity} onClick={() => change(1)}><Plus size={14} /></button>
   </div>;
 }
 
@@ -45,7 +48,7 @@ function Hero({ onBrowse }: { onBrowse: () => void }) {
         <path d="M5 11c25 31 95 43 80 18-14-23-45 11-19 29 22 17 53 11 75-3m-14-3 15 2-5 15" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
       </svg>
       <button className="market-special" onClick={onBrowse} aria-label="Browse Chicken Inasal in the menu">
-        <span className="market-special-image"><Image src={dishImage(special)} alt="Charcoal-grilled chicken inasal with garlic rice and calamansi" fill sizes="(max-width: 650px) 72vw, 35vw" /></span>
+        <span className="market-special-image"><Image src={dishPreviewImage(special)} alt="Charcoal-grilled chicken inasal with garlic rice and calamansi" fill unoptimized sizes="(max-width: 650px) 72vw, 35vw" fetchPriority="high" loading="eager" /></span>
         <span className="market-special-caption"><span>Chicken Inasal</span><ArrowUpRight size={22}/></span>
       </button>
       <span className="market-stamp" aria-hidden="true"><Utensils size={21} />House<br />favorite</span>
@@ -121,15 +124,18 @@ function FloatingCart({
     const ripple = rippleRef.current;
     if (!button || !badge || !ripple) return;
 
-    animate(button, { x: 0, y: 0 }, {
-      type: "spring",
-      stiffness: 500,
-      damping: 12,
-      x: { inherit: true, velocity: velocity.x * 0.05 },
-      y: { inherit: true, velocity: velocity.y * 0.05 },
+    void import("motion/react").then(({ animate }) => {
+      if (!button.isConnected) return;
+      animate(button, { x: 0, y: 0 }, {
+        type: "spring",
+        stiffness: 500,
+        damping: 12,
+        x: { inherit: true, velocity: velocity.x * 0.05 },
+        y: { inherit: true, velocity: velocity.y * 0.05 },
+      });
+      animate(ripple, { scale: [1, 2.2], opacity: [0.8, 0] }, { duration: 0.5, ease: "easeOut" });
+      animate(badge, { scale: [0.82, 1.28, 1] }, { type: "spring", visualDuration: 0.36, bounce: 0.35 });
     });
-    animate(ripple, { scale: [1, 2.2], opacity: [0.8, 0] }, { duration: 0.5, ease: "easeOut" });
-    animate(badge, { scale: [0.82, 1.28, 1] }, { type: "spring", visualDuration: 0.36, bounce: 0.35 });
   }, [buttonRef]);
 
   useEffect(() => {
@@ -249,7 +255,7 @@ function FloatingCart({
             aria-labelledby="market-cart-title"
             tabIndex={-1}
           >
-            <button type="button" className="market-cart-close" aria-label="Close cart" onClick={() => close()}><X size={19}/></button>
+            <button type="button" className="market-cart-close ui-round-control" aria-label="Close cart" onClick={() => close()}><X size={19}/></button>
             <p className="market-cart-edition">SALOOB / KITCHEN</p>
             <div className="market-cart-heading">
               <h2 id="market-cart-title">Your cart</h2>
@@ -261,10 +267,11 @@ function FloatingCart({
                   {basket.rows.map(({ dish, qty }) => (
                     <li key={dish.id}>
                       <Image
-                        src={dishCardImage(dish)}
+                        src={dishPreviewImage(dish)}
                         alt=""
                         width={68}
                         height={68}
+                        unoptimized
                         className={dishCardImage(dish).endsWith(".png") ? "market-cutout" : "market-photo"}
                       />
                       <div className="market-cart-item">
@@ -298,7 +305,7 @@ function FloatingCart({
       <button
         ref={buttonRef}
         type="button"
-        className={`market-cart-toggle${open ? " is-open" : ""}`}
+        className={`market-cart-toggle ui-round-control${open ? " is-open" : ""}`}
         aria-label={`Open cart, ${basket.count} ${basket.count === 1 ? "item" : "items"}`}
         aria-haspopup="dialog"
         aria-expanded={open}
@@ -465,11 +472,11 @@ export default function MenuBoard() {
             registerImpact={registerCartImpact}
             onOpenChange={setCartOpen}
           />
-          <AddToBasketFlight
+          {flights.length > 0 && <AddToBasketFlight
             flights={flights}
             onImpact={handleFlightImpact}
             onComplete={removeFlight}
-          />
+          />}
         </>
       )}
     </>

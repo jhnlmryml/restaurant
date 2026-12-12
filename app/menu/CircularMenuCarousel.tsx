@@ -9,7 +9,7 @@ import CircularCarousel, {
   type CircularCarouselControls,
   type CircularCarouselItem,
 } from "@/components/CircularCarousel";
-import { dishCardImage, peso, type Dish } from "./dishes";
+import { dishCardImage, dishPreviewImage, peso, type Dish } from "./dishes";
 
 function FoodCard({
   dish,
@@ -35,7 +35,7 @@ function FoodCard({
   const detailsRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const image = dishCardImage(dish);
+  const image = dishPreviewImage(dish);
 
   useLayoutEffect(() => {
     const details = detailsRef.current;
@@ -87,16 +87,17 @@ function FoodCard({
                   src={image}
                   alt={dish.name}
                   fill
+                  unoptimized
                   sizes="(max-width: 700px) 76vw, (max-width: 1200px) 35vw, 330px"
                   draggable={false}
-                  className={`market-food-image ${image.endsWith(".png") ? "market-cutout" : "market-photo"}`}
+                  className={`market-food-image ${dishCardImage(dish).endsWith(".png") ? "market-cutout" : "market-photo"}`}
                 />
               </Card3DItem>
             </div>
             <Card3DItem translateZ={70} className="market-card-action-layer market-card-details-toggle-layer">
               <button
                 type="button"
-                className="market-card-details-toggle"
+                className="market-card-details-toggle ui-round-control"
                 aria-label={`${detailsOpen ? "Hide" : "Show"} quick details for ${dish.name}`}
                 aria-expanded={detailsOpen}
                 onClick={event => {
@@ -110,7 +111,7 @@ function FoodCard({
             <Card3DItem translateZ={70} className="market-card-action-layer market-card-add-layer">
               <button
                 type="button"
-                className="market-card-add"
+                className="market-card-add ui-round-control"
                 aria-label={addDisabled ? `${dish.name} cart limit reached` : `Add ${dish.name} to cart`}
                 disabled={addDisabled}
                 onClick={event => {
@@ -187,6 +188,7 @@ export default function CircularMenuCarousel({
   const items = useMemo<CircularCarouselItem[]>(
     () => dishes.map(dish => ({
       src: dishCardImage(dish),
+      previewSrc: dishPreviewImage(dish),
       alt: dish.name,
       title: dish.name,
       subtitle: dish.category,
@@ -282,15 +284,16 @@ export default function CircularMenuCarousel({
           ariaLabel="Menu dish carousel. Use the left and right arrow keys to navigate."
           onChange={handleCarouselChange}
           renderItem={renderFoodCard}
+          renderRadius={4}
           className={`market-circular-carousel${dishes.length > 3 ? " market-circular-carousel-many" : ""}`}
         />
       </div>
       <div className="market-slider-controls">
-        <button type="button" aria-label="Previous dish" disabled={dishes.length < 2} onClick={() => advance(-1)}>
+        <button type="button" className="ui-round-control" aria-label="Previous dish" disabled={dishes.length < 2} onClick={() => advance(-1)}>
           <ArrowLeft size={18} />
         </button>
         <span>{dishes.length === 1 ? "ONE DISH" : `${String(activeIndex + 1).padStart(2, "0")} / ${String(dishes.length).padStart(2, "0")}`}</span>
-        <button type="button" aria-label="Next dish" disabled={dishes.length < 2} onClick={() => advance(1)}>
+        <button type="button" className="ui-round-control" aria-label="Next dish" disabled={dishes.length < 2} onClick={() => advance(1)}>
           <ArrowRight size={18} />
         </button>
       </div>

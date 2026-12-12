@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SALOOB
 
-## Getting Started
+SALOOB is a Filipino restaurant concept site built with Next.js 16, React 19, Tailwind CSS 4, GSAP, and Motion. It has three routes: the animated home page, the menu with a local cart, and the reservation page.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`. Run `npm run check` before deploying; it runs ESLint, TypeScript, and the production build. `npm run start` serves the built application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Code organization
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/` contains route files, route-specific components, data, and styles.
+- `components/home/` contains the home page, its chapters, carousel, animation controller, and styles.
+- `components/ui/` contains shared interface components. The premium button owns its stylesheet.
+- `components/navigation/`, `components/transition/`, and `components/notice/` hold the shared navigation, intro and page transitions, and concept notice. The shared 3D carousel and cursor effect remain at the `components/` root.
+- `app/globals.css` defines the Tailwind theme, shared round-control utility, and global intro/transition styling. Route CSS keeps the custom art direction and animation styles that depend on precise selectors or CSS variables.
+- `public/menu/` contains the 26 images referenced by `app/menu/dishes.ts`. Keep the filename casing in sync when editing menu data.
 
-## Learn More
+## Current behavior
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The cart is stored in the browser. The reservation form and checkout actions display the site's concept notice; they do not send requests or process orders, payments, or reservations. A transactional deployment would need separate backend work.

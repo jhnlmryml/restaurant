@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { ArrowRight, CalendarDays, ChevronDown, Clock3, UsersRound } from "lucide-react";
 import gsap from "gsap";
 import { initialBooking, isClosed, restaurantNow, timeLabel, times, validateBooking, type Booking, type BookingErrors } from "./booking";
-import { useConceptNotice } from "@/components/ConceptNoticeDialog";
+import { useConceptNotice } from "@/components/notice/ConceptNoticeDialog";
 
 export function ReservationDesk() {
   const desk = useRef<HTMLElement>(null);

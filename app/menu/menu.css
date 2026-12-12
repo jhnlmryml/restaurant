@@ -298,14 +298,10 @@
   position: relative;
   width: 44px;
   height: 44px;
-  place-items: center;
   border: 0;
-  border-radius: 50%;
-  cursor: pointer;
   transition: transform .2s ease, background-color .2s ease, color .2s ease;
 }
 .market-card-add {
-  display: grid;
   background: var(--m-red);
   color: var(--m-paper);
 }
@@ -313,7 +309,6 @@
 .market-card-add:hover:not(:disabled) { transform: rotate(90deg) scale(1.05); background: #982b20; }
 .market-card-add:active:not(:disabled) { transform: scale(.94); }
 .market-card-details-toggle {
-  display: grid;
   width: 38px;
   height: 38px;
   background: var(--m-paper);
@@ -380,15 +375,11 @@
   color: #746652;
 }
 .market-slider-controls button {
-  display: grid;
   width: 38px;
   height: 38px;
-  place-items: center;
   border: 1px solid #9d8f78;
-  border-radius: 50%;
   background: transparent;
   color: var(--m-ink);
-  cursor: pointer;
   transition: background .2s, color .2s, transform .2s;
 }
 .market-slider-controls button:hover:not(:disabled) { transform: translateY(-2px); background: var(--m-red); color: var(--m-paper); }
@@ -405,7 +396,7 @@
 }
 .market-flight-image { display: block; max-width: none; }
 .market-stepper { display: inline-flex; align-items: center; gap: 12px; width: max-content; }
-.market-stepper button { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid #84755d; border-radius: 50%; background: transparent; cursor: pointer; }
+.market-stepper button { width: 34px; height: 34px; border: 1px solid #84755d; background: transparent; }
 .market-stepper button:active:not(:disabled) { border-color: var(--m-red); background: var(--m-red); color: var(--m-paper); }
 .market-stepper button:disabled { color: #746652; border-color: #746652; opacity: 1; cursor: not-allowed; }
 .market-stepper output { min-width: 22px; text-align: center; font-weight: 700; }
@@ -425,15 +416,11 @@
   right: 24px;
   bottom: 24px;
   z-index: 12002;
-  display: grid;
   width: 62px;
   height: 62px;
-  place-items: center;
   border: 1px solid var(--m-paper);
-  border-radius: 50%;
   background: var(--m-ink);
   color: var(--m-paper);
-  cursor: pointer;
   box-shadow: 0 8px 24px #29231928;
   transition: background-color .2s;
   isolation: isolate;
@@ -491,15 +478,11 @@
   position: absolute;
   top: 18px;
   right: 18px;
-  display: grid;
   width: 38px;
   height: 38px;
-  place-items: center;
   border: 1px solid #b5a68d;
-  border-radius: 50%;
   background: transparent;
   color: var(--m-ink);
-  cursor: pointer;
 }
 .market-cart-close:hover { background: var(--m-red); color: var(--m-paper); }
 .market-cart-close:active { transform: scale(.94); background: #972b20; color: var(--m-paper); }

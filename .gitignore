@@ -40,3 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /.saloob-data/
+/.lighthouse/
+/.npm-cache/

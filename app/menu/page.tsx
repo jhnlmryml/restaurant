@@ -4,7 +4,7 @@ import "./menu.css";
 
 export const metadata: Metadata = {
   title: "The Menu",
-  description: "From charcoal-grilled inasal to silky pandan flan. Explore the SALOOB Filipino kitchen.",
+  description: "From charcoal-grilled inasal to silky leche flan. Explore the SALOOB Filipino kitchen.",
 };
 
 export default function MenuPage() {

@@ -1,9 +1,12 @@
 'use client';
 
+/* eslint-disable @next/next/no-img-element -- The carousel slices and animates native image elements with measured inline dimensions. */
+
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 
 export interface CircularCarouselItem {
   src: string;
+  previewSrc?: string;
   alt?: string;
   title?: string;
   subtitle?: string;
@@ -42,6 +45,7 @@ export interface CircularCarouselProps {
   onChange?: (index: number) => void;
   onItemClick?: (item: CircularCarouselItem, index: number) => void;
   renderItem?: (item: CircularCarouselItem, index: number, active: boolean, moving: boolean) => ReactNode;
+  renderRadius?: number;
   controlsRef?: RefObject<CircularCarouselControls | null>;
   paused?: boolean;
   ariaLabel?: string;
@@ -369,6 +373,7 @@ const CircularCarousel = ({
   onChange,
   onItemClick,
   renderItem,
+  renderRadius,
   controlsRef,
   paused = false,
   ariaLabel = 'Image carousel',
@@ -531,7 +536,7 @@ const CircularCarousel = ({
     incomingRef.current = incoming;
     listRef.current = list;
   }, [incoming, list]);
-  const sourcesKey = incoming.map(item => item.src).join('|');
+  const sourcesKey = incoming.map(item => item.previewSrc ?? item.src).join('|');
 
   useEffect(() => {
     let cancelled = false;
@@ -542,7 +547,10 @@ const CircularCarousel = ({
       setLeaving(null);
       setList(next);
     }
-    const sources = next.slice(0, 16).map(item => item.src);
+    const preloadItems = renderRadius === undefined
+      ? next.slice(0, 16)
+      : [...next.slice(0, renderRadius + 1), ...(renderRadius > 0 ? next.slice(-renderRadius) : [])];
+    const sources = [...new Set(preloadItems.map(item => item.previewSrc ?? item.src))];
     const load = (src: string) =>
       new Promise<void>(resolve => {
         const image = new Image();
@@ -584,7 +592,7 @@ const CircularCarousel = ({
     return () => {
       cancelled = true;
     };
-  }, [sourcesKey]);
+  }, [renderRadius, sourcesKey]);
 
   useEffect(() => {
     if (!leaving) return undefined;
@@ -1113,7 +1121,7 @@ const CircularCarousel = ({
         >
           <img
             className="pointer-events-none absolute block max-w-none select-none object-cover [-webkit-user-drag:none]"
-            src={item.src}
+            src={item.previewSrc ?? item.src}
             alt=""
             draggable={false}
             decoding="async"
@@ -1123,7 +1131,7 @@ const CircularCarousel = ({
             <img
               key={`leaving-${leaving.id}`}
               className="pointer-events-none absolute block max-w-none select-none object-cover [-webkit-user-drag:none] animate-[circular-carousel-leave_700ms_cubic-bezier(0.33,1,0.68,1)_both]"
-              src={gone.src}
+              src={gone.previewSrc ?? gone.src}
               alt=""
               draggable={false}
               decoding="async"
@@ -1135,6 +1143,12 @@ const CircularCarousel = ({
         </div>
       </div>
     );
+  };
+
+  const isNear = (index: number) => {
+    if (renderRadius === undefined) return true;
+    const distance = ((index - active) % count + count) % count;
+    return Math.min(distance, count - distance) <= renderRadius;
   };
 
   return (
@@ -1189,7 +1203,7 @@ const CircularCarousel = ({
                   aria-roledescription="slide"
                   aria-label={`${item.title || item.alt || `Image ${index + 1}`}, ${index + 1} of ${count}`}
                 >
-                  {renderItem ? (
+                  {renderItem ? (isNear(index) ? (
                     <>
                       <div
                         className="absolute [transform-style:preserve-3d] [-webkit-backface-visibility:hidden] [backface-visibility:hidden]"
@@ -1225,7 +1239,7 @@ const CircularCarousel = ({
                         >
                           <img
                             className="block h-full w-full select-none object-cover"
-                            src={item.src}
+                            src={item.previewSrc ?? item.src}
                             alt=""
                             draggable={false}
                             decoding="async"
@@ -1237,7 +1251,7 @@ const CircularCarousel = ({
                         </div>
                       )}
                     </>
-                  ) : (
+                  ) : null) : (
                     <>
                       {tiles.map(tile => renderTile(item, tile, false, index))}
                       {layout.backfaces && tiles.map(tile => renderTile(item, tile, true, index))}

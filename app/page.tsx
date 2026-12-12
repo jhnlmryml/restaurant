@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Homepage from "../components/Homepage";
-import { useGlobalPageTransition } from "../components/pageTransitionContext";
+import Homepage from "@/components/home/Homepage";
+import { useGlobalPageTransition } from "@/components/transition/pageTransitionContext";
 
 export default function Home() {
   const { entranceReady, onHomeHeroBackgroundReady } = useGlobalPageTransition();
